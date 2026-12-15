@@ -12,7 +12,9 @@ número de cotistas por dia. Antes da RCVM 175 a coluna do CNPJ é `CNPJ_FUNDO`;
 
 from __future__ import annotations
 
+import asyncio
 import csv
+import hashlib
 import io
 import re
 import zipfile
@@ -52,14 +54,30 @@ def somente_digitos(texto: str | None) -> str:
     return re.sub(r"\D", "", texto or "")
 
 
+# Cadastro já montado, com a impressão digital do zip de onde veio: o zip tem dezenas de MB
+# descompactado, e montar o cadastro a cada chamada custava segundos de CPU.
+_cadastro_montado: tuple[str, list[dict[str, Any]]] | None = None
+
+
 async def cadastro() -> tuple[list[dict[str, Any]], str, datetime]:
     """Uma entrada por classe de cotas, com os dados do fundo e as subclasses.
 
-    Devolve (registros, URL, momento da consulta).
+    Devolve (registros, URL, momento da consulta). Os registros são compartilhados entre
+    chamadas: quem chama não deve alterá-los.
     """
+    global _cadastro_montado
     r = await requisitar(URL, ttl=TTL_MEDIO, tempo_limite=180)
+    impressao = hashlib.blake2b(r.corpo, digest_size=16).hexdigest()
+    if _cadastro_montado is None or _cadastro_montado[0] != impressao:
+        # Fora do laço de eventos: o servidor continua respondendo enquanto lê o zip.
+        registros = await asyncio.to_thread(_montar_cadastro, r.corpo)
+        _cadastro_montado = (impressao, registros)
+    return _cadastro_montado[1], URL, r.consultado_em
+
+
+def _montar_cadastro(corpo: bytes) -> list[dict[str, Any]]:
     try:
-        zf = zipfile.ZipFile(io.BytesIO(r.corpo))
+        zf = zipfile.ZipFile(io.BytesIO(corpo))
         fundos = {f["ID_Registro_Fundo"]: f for f in _csv(zf, "registro_fundo.csv")}
         classes = _csv(zf, "registro_classe.csv")
         subclasses_brutas = _csv(zf, "registro_subclasse.csv")
@@ -128,7 +146,7 @@ async def cadastro() -> tuple[list[dict[str, Any]], str, datetime]:
                 "subclasses": subclasses.get(c.get("ID_Registro_Classe", ""), []),
             }
         )
-    return registros, URL, r.consultado_em
+    return registros
 
 
 def meses_entre(inicio: date, fim: date) -> list[tuple[int, int]]:
@@ -160,27 +178,34 @@ async def informe_diario(
         r = await requisitar(url, ttl=TTL_MEDIO if recente else TTL_LONGO, tempo_limite=240)
         consultado = r.consultado_em
         urls.append(url)
-        try:
-            zf = zipfile.ZipFile(io.BytesIO(r.corpo))
-            nome = zf.namelist()[0]
-            with zf.open(nome) as arquivo:
-                leitor = csv.DictReader(io.TextIOWrapper(arquivo, encoding="latin-1", newline=""), delimiter=";")
-                for l in leitor:
-                    cnpj = somente_digitos(l.get("CNPJ_FUNDO_CLASSE") or l.get("CNPJ_FUNDO"))
-                    if not aceita(cnpj):
-                        continue
-                    linhas.append(
-                        {
-                            "cnpj": cnpj,
-                            "subclasse": _limpo(l.get("ID_SUBCLASSE")),
-                            "data": date.fromisoformat(l["DT_COMPTC"]),
-                            "cota": _numero(l.get("VL_QUOTA")),
-                            "pl": _numero(l.get("VL_PATRIM_LIQ")),
-                            "captacao": _numero(l.get("CAPTC_DIA")) or 0.0,
-                            "resgate": _numero(l.get("RESG_DIA")) or 0.0,
-                            "cotistas": int(float(l["NR_COTST"])) if (l.get("NR_COTST") or "").strip() else None,
-                        }
-                    )
-        except (zipfile.BadZipFile, KeyError, ValueError) as erro:
-            raise ErroFonte(f"O informe diário da CVM em {url} não está no formato esperado ({erro}).") from None
+        # Cada mês tem centenas de milhares de linhas: a leitura roda fora do laço de eventos.
+        linhas.extend(await asyncio.to_thread(_ler_informe, r.corpo, aceita, url))
     return linhas, urls, consultado
+
+
+def _ler_informe(corpo: bytes, aceita: Callable[[str], bool], url: str) -> list[dict[str, Any]]:
+    linhas: list[dict[str, Any]] = []
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(corpo))
+        nome = zf.namelist()[0]
+        with zf.open(nome) as arquivo:
+            leitor = csv.DictReader(io.TextIOWrapper(arquivo, encoding="latin-1", newline=""), delimiter=";")
+            for l in leitor:
+                cnpj = somente_digitos(l.get("CNPJ_FUNDO_CLASSE") or l.get("CNPJ_FUNDO"))
+                if not aceita(cnpj):
+                    continue
+                linhas.append(
+                    {
+                        "cnpj": cnpj,
+                        "subclasse": _limpo(l.get("ID_SUBCLASSE")),
+                        "data": date.fromisoformat(l["DT_COMPTC"]),
+                        "cota": _numero(l.get("VL_QUOTA")),
+                        "pl": _numero(l.get("VL_PATRIM_LIQ")),
+                        "captacao": _numero(l.get("CAPTC_DIA")) or 0.0,
+                        "resgate": _numero(l.get("RESG_DIA")) or 0.0,
+                        "cotistas": int(float(l["NR_COTST"])) if (l.get("NR_COTST") or "").strip() else None,
+                    }
+                )
+    except (zipfile.BadZipFile, KeyError, ValueError) as erro:
+        raise ErroFonte(f"O informe diário da CVM em {url} não está no formato esperado ({erro}).") from None
+    return linhas

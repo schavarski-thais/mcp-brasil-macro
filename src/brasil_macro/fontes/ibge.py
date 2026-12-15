@@ -84,6 +84,20 @@ class ResultadoSidra:
         return _TIPOS_PERIODO.get(self.tipo_periodo, "anual")
 
 
+def valor_sidra(bruto: Any) -> float | None:
+    """Converte a célula "V" do SIDRA, seguindo os sinais convencionais do IBGE.
+
+    "-" é zero absoluto (não resulta de arredondamento) e vira 0. Ficam sem valor:
+    ".." (não se aplica), "..." (não disponível) e "X" (omitido por sigilo).
+    """
+    if isinstance(bruto, str) and bruto.strip() == "-":
+        return 0.0
+    try:
+        return float(bruto)
+    except (TypeError, ValueError):
+        return None
+
+
 def _lista(valor: Any) -> str:
     if isinstance(valor, (list, tuple, set)):
         return ",".join(str(v) for v in valor)
@@ -128,10 +142,7 @@ async def consultar(
 
     linhas: list[LinhaSidra] = []
     for item in corpo:
-        try:
-            valor: float | None = float(item["V"])
-        except (TypeError, ValueError):
-            valor = None  # "...", "-", "X": dado ausente, zero arredondado ou sigiloso
+        valor = valor_sidra(item["V"])
         linhas.append(
             LinhaSidra(
                 periodo=item[d_per + "C"],

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import inspect
 import json
 from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable
@@ -10,7 +11,7 @@ from typing import Any, Awaitable, Callable
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent, ToolAnnotations
 
-from ..http import ErroFonte
+from ..http import ErroFonte, monitorar_copias_vencidas
 
 # Todas as ferramentas só leem dados públicos de fontes externas.
 LEITURA = ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=True)
@@ -62,23 +63,44 @@ def ferramenta(servidor, **opcoes: Any) -> Callable[[Callable[..., Awaitable[Any
     - erros previstos (ValueError, LookupError, ErroFonte) chegam ao modelo com a
       mensagem original; sem isso o SDK devolve só "Error executing tool";
     - o resultado sai como JSON compacto, em vez do JSON indentado padrão;
-    - o resultado respeita TETO_RESPOSTA (ver encolher).
+    - o resultado respeita TETO_RESPOSTA (ver encolher);
+    - se alguma fonte caiu e a resposta usou uma cópia vencida do cache, o
+      resultado traz o campo "aviso_fonte_fora_do_ar" (vale para todas as fontes).
     """
 
     def decorador(funcao: Callable[..., Awaitable[Any]]) -> Callable[..., Awaitable[Any]]:
         @functools.wraps(funcao)
         async def envolvida(*args: Any, **kwargs: Any) -> CallToolResult:
-            try:
-                resultado = await funcao(*args, **kwargs)
-            except (ValueError, LookupError, ErroFonte) as erro:
-                raise ToolError(str(erro)) from erro
+            with monitorar_copias_vencidas() as vencidas:
+                try:
+                    resultado = await funcao(*args, **kwargs)
+                except (ValueError, LookupError, ErroFonte) as erro:
+                    raise ToolError(str(erro)) from erro
+            if vencidas:
+                resultado = anexar_aviso_vencido(resultado, vencidas)
             texto = resultado if isinstance(resultado, str) else encolher(resultado)
             return CallToolResult(content=[TextContent(type="text", text=texto)])
 
+        # Antes do Python 3.13 a docstring guarda a indentação do código; sem limpar, cada
+        # descrição levaria espaços inúteis ao contexto do modelo.
+        opcoes.setdefault("description", inspect.cleandoc(funcao.__doc__ or "") or None)
         servidor.tool(annotations=LEITURA, structured_output=False, **opcoes)(envolvida)
         return funcao
 
     return decorador
+
+
+def anexar_aviso_vencido(resultado: Any, hosts: list[str]) -> Any:
+    """Acrescenta ao resultado o aviso de que parte dos dados veio de uma cópia vencida do cache."""
+    aviso = (
+        f"Fonte fora do ar ({', '.join(hosts)}): parte destes dados vem de uma cópia anterior guardada em "
+        "cache e pode não trazer a divulgação mais recente. Confira consultado_em e tente de novo mais tarde."
+    )
+    if isinstance(resultado, dict):
+        return {**resultado, "aviso_fonte_fora_do_ar": aviso}
+    if isinstance(resultado, str):
+        return f"{resultado}\n\nAVISO: {aviso}"
+    return {"resultado": resultado, "aviso_fonte_fora_do_ar": aviso}
 
 
 def arredondar(valor: float | None, casas: int = 4) -> float | None:

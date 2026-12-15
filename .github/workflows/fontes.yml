@@ -1,0 +1,35 @@
+# Confere toda semana se as APIs oficiais continuam respondendo no formato esperado.
+# As fontes mudam sem aviso (endereços, colunas, códigos de série); este job é o alarme.
+name: Fontes oficiais
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # segundas, 06:00 em Brasília
+  workflow_dispatch:
+
+jobs:
+  rede:
+    name: Testes contra as APIs e conferência do catálogo
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BRASIL_MACRO_SEM_CACHE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - name: Testes de rede
+        run: python -m pytest -m rede
+      # As conferências do catálogo usam heurísticas (ex.: "série parada") que dão falso positivo
+      # em séries de divulgação lenta; por isso entram como relatório e não reprovam o job.
+      - name: Códigos SGS do catálogo
+        if: always()
+        continue-on-error: true
+        run: python scripts/validar_catalogo.py
+      - name: Indicadores do IBGE no catálogo
+        if: always()
+        continue-on-error: true
+        run: python scripts/conferir_sidra.py

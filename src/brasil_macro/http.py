@@ -8,6 +8,7 @@ antiga quando a fonte está fora do ar.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import hashlib
 import json
 import os
@@ -15,19 +16,27 @@ import sqlite3
 import sys
 import threading
 import time
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 from urllib.parse import urlsplit
 
 import httpx
 
-AGENTE = "mcp-brasil-macro/0.1"
+from . import __version__
+
+AGENTE = f"mcp-brasil-macro/{__version__}"
 
 TTL_CURTO = 15 * 60  # séries diárias, expectativas, calendário
+TTL_HORA = 3600  # arquivos grandes atualizados uma vez por dia
 TTL_MEDIO = 6 * 3600  # séries mensais e trimestrais
 TTL_LONGO = 7 * 24 * 3600  # metadados, que quase nunca mudam
+
+# Respostas vencidas continuam no cache por este tempo, para servir de reserva se a fonte cair.
+RETENCAO_VENCIDAS = 30 * 24 * 3600
+TAMANHO_MAXIMO_PADRAO_MB = 1024  # teto do cache em disco; BRASIL_MACRO_CACHE_MAX_MB muda
 
 _REPETIVEIS = {429, 500, 502, 503, 504}
 
@@ -81,14 +90,33 @@ def _dir_cache() -> Path:
     return Path.home() / ".cache" / "mcp-brasil-macro"
 
 
+def _teto_bytes() -> int:
+    bruto = os.environ.get("BRASIL_MACRO_CACHE_MAX_MB", "").strip()
+    try:
+        mb = float(bruto) if bruto else TAMANHO_MAXIMO_PADRAO_MB
+    except ValueError:
+        mb = TAMANHO_MAXIMO_PADRAO_MB
+    return int(max(mb, 1) * 1024 * 1024)
+
+
+# Depois de gravar tantos bytes, o cache confere o próprio tamanho de novo.
+_PODAR_A_CADA_BYTES = 64 * 1024 * 1024
+
+
 class _Cache:
-    """Cache de respostas em SQLite. Se o disco falhar, o servidor segue sem cache."""
+    """Cache de respostas em SQLite. Se o disco falhar, o servidor segue sem cache.
+
+    Fontes como CVM, ANP e Tesouro Direto entregam arquivos de 10 MB ou mais, então o cache
+    se poda: apaga respostas vencidas há mais de RETENCAO_VENCIDAS e, acima do teto de
+    tamanho, as mais antigas.
+    """
 
     def __init__(self) -> None:
         self._trava = threading.Lock()
         self._con: sqlite3.Connection | None = None
         self._pasta: Path | None = None
         self._indisponivel = False
+        self._gravados_desde_poda = 0
 
     def _conexao(self) -> sqlite3.Connection | None:
         pasta = _dir_cache()
@@ -100,6 +128,8 @@ class _Cache:
         try:
             pasta.mkdir(parents=True, exist_ok=True)
             con = sqlite3.connect(pasta / "respostas.sqlite", check_same_thread=False, timeout=30)
+            # Só vale para bancos novos (ou depois de um VACUUM): deixa devolver ao disco o espaço podado.
+            con.execute("PRAGMA auto_vacuum=INCREMENTAL")
             con.execute("PRAGMA journal_mode=WAL")
             con.execute(
                 "CREATE TABLE IF NOT EXISTS respostas ("
@@ -114,7 +144,43 @@ class _Cache:
             return None
         self._con = con
         self._indisponivel = False
+        self._podar(con, compactar=True)
         return con
+
+    def _podar(self, con: sqlite3.Connection, *, compactar: bool = False) -> int:
+        """Apaga o que passou da retenção e, acima do teto, as respostas mais antigas.
+
+        Devolve quantas foram removidas. Chamado com a trava já tomada (ou na abertura).
+        """
+        self._gravados_desde_poda = 0
+        try:
+            removidas = con.execute(
+                "DELETE FROM respostas WHERE expira_em < ?", (time.time() - RETENCAO_VENCIDAS,)
+            ).rowcount
+            teto = _teto_bytes()
+            total = con.execute("SELECT COALESCE(SUM(LENGTH(corpo)), 0) FROM respostas").fetchone()[0]
+            if total > teto:
+                alvo = teto * 0.8  # folga, para não podar a cada gravação
+                antigas = con.execute("SELECT chave, LENGTH(corpo) FROM respostas ORDER BY obtido_em").fetchall()
+                for chave, tamanho in antigas:
+                    if total <= alvo:
+                        break
+                    con.execute("DELETE FROM respostas WHERE chave = ?", (chave,))
+                    total -= tamanho
+                    removidas += 1
+            con.commit()
+            if removidas:
+                modo = con.execute("PRAGMA auto_vacuum").fetchone()[0]
+                if modo == 2:  # INCREMENTAL
+                    con.execute("PRAGMA incremental_vacuum")
+                elif compactar:
+                    # Banco criado por versão anterior, sem auto_vacuum: um VACUUM devolve o espaço
+                    # e passa a valer o modo incremental. Só na abertura, para não travar consultas.
+                    con.execute("VACUUM")
+            return removidas
+        except sqlite3.Error as erro:
+            print(f"[brasil-macro] falha ao podar o cache: {erro}", file=sys.stderr)
+            return 0
 
     def ler(self, chave: str) -> tuple[bytes, float, float] | None:
         with self._trava:
@@ -143,6 +209,16 @@ class _Cache:
                 con.commit()
             except sqlite3.Error as erro:
                 print(f"[brasil-macro] falha ao gravar no cache: {erro}", file=sys.stderr)
+                return
+            self._gravados_desde_poda += len(corpo)
+            if self._gravados_desde_poda >= _PODAR_A_CADA_BYTES:
+                self._podar(con)
+
+    def podar(self) -> int:
+        """Poda o cache agora; devolve quantas respostas foram removidas."""
+        with self._trava:
+            con = self._conexao()
+            return 0 if con is None else self._podar(con)
 
     def limpar(self) -> int:
         with self._trava:
@@ -165,11 +241,36 @@ def limpar_cache() -> int:
     return _cache.limpar()
 
 
+# ---------------------------------------------------- avisos de cópia vencida
+
+# Lista mutável posta no contexto por quem quer saber se alguma resposta veio de cópia vencida.
+# As tarefas criadas com asyncio.gather herdam a mesma lista, então os avisos sobem até a ferramenta.
+_vencidas: ContextVar[list[str] | None] = ContextVar("brasil_macro_vencidas", default=None)
+
+
+@contextlib.contextmanager
+def monitorar_copias_vencidas() -> Iterator[list[str]]:
+    """Junta os hosts que responderam com cópia vencida do cache durante o bloco."""
+    lista: list[str] = []
+    token = _vencidas.set(lista)
+    try:
+        yield lista
+    finally:
+        _vencidas.reset(token)
+
+
+def _anotar_vencida(url: str) -> None:
+    lista = _vencidas.get()
+    host = urlsplit(url).hostname or url
+    if lista is not None and host not in lista:
+        lista.append(host)
+
+
 # ------------------------------------------------------------------- sessão
 
 
 class _Sessao:
-    """Estado preso a um laço de eventos: cliente HTTP, semáforos e relógios por host."""
+    """Estado preso a um laço de eventos: cliente HTTP, semáforos, relógios e consultas em andamento."""
 
     def __init__(self) -> None:
         self.cliente = httpx.AsyncClient(
@@ -178,6 +279,7 @@ class _Sessao:
         )
         self.semaforos: dict[str, asyncio.Semaphore] = {}
         self.ultimo: dict[str, float] = {}
+        self.em_andamento: dict[str, asyncio.Task[Resposta]] = {}
 
 
 _sessao: _Sessao | None = None
@@ -196,6 +298,8 @@ def _sessao_atual() -> _Sessao:
 async def fechar() -> None:
     global _sessao, _laco
     if _sessao is not None and _laco is asyncio.get_running_loop():
+        for tarefa in list(_sessao.em_andamento.values()):
+            tarefa.cancel()
         await _sessao.cliente.aclose()
     _sessao = None
     _laco = None
@@ -241,12 +345,16 @@ async def requisitar(
     `aceitar` lista os status devolvidos ao chamador sem erro (algumas APIs usam
     404 para "sem dados no período"). Só respostas 200 entram no cache.
     Com `espera_json`, um corpo que não é JSON conta como falha passageira.
+
+    Pedidos iguais feitos ao mesmo tempo compartilham uma única ida à rede. A ida à
+    rede roda numa tarefa própria: se quem pediu for cancelado (por um prazo, por
+    exemplo), ela termina mesmo assim e deixa a resposta no cache para a próxima vez.
     """
     url_completa = str(httpx.URL(url, params=params)) if params else url
     chave = _chave(metodo, url_completa, json_corpo, corpo)
     usar_cache = ttl > 0 and not os.environ.get("BRASIL_MACRO_SEM_CACHE")
 
-    guardado = _cache.ler(chave) if usar_cache else None
+    guardado = await asyncio.to_thread(_cache.ler, chave) if usar_cache else None
     if guardado and guardado[2] > time.time():
         return Resposta(
             corpo=guardado[0],
@@ -257,6 +365,58 @@ async def requisitar(
         )
 
     sessao = _sessao_atual()
+    tarefa = sessao.em_andamento.get(chave)
+    if tarefa is None:
+        tarefa = asyncio.ensure_future(
+            _ir_a_rede(
+                sessao,
+                url_completa,
+                chave,
+                guardado,
+                usar_cache=usar_cache,
+                metodo=metodo,
+                json_corpo=json_corpo,
+                corpo=corpo,
+                cabecalhos=cabecalhos,
+                ttl=ttl,
+                tempo_limite=tempo_limite,
+                tentativas=tentativas,
+                aceitar=aceitar,
+                espera_json=espera_json,
+            )
+        )
+        sessao.em_andamento[chave] = tarefa
+        tarefa.add_done_callback(lambda t: _encerrar(sessao, chave, t))
+    resposta = await asyncio.shield(tarefa)
+    if resposta.desatualizado:
+        _anotar_vencida(resposta.url)
+    return resposta
+
+
+def _encerrar(sessao: _Sessao, chave: str, tarefa: asyncio.Task[Resposta]) -> None:
+    if sessao.em_andamento.get(chave) is tarefa:
+        del sessao.em_andamento[chave]
+    if not tarefa.cancelled():
+        tarefa.exception()  # marca a exceção como lida quando ninguém mais espera a tarefa
+
+
+async def _ir_a_rede(
+    sessao: _Sessao,
+    url_completa: str,
+    chave: str,
+    guardado: tuple[bytes, float, float] | None,
+    *,
+    usar_cache: bool,
+    metodo: str,
+    json_corpo: Any,
+    corpo: bytes | str | None,
+    cabecalhos: dict[str, str] | None,
+    ttl: float,
+    tempo_limite: float,
+    tentativas: int,
+    aceitar: tuple[int, ...],
+    espera_json: bool,
+) -> Resposta:
     host = urlsplit(url_completa).hostname or ""
     politica = _POLITICAS.get(host, _PADRAO)
     semaforo = sessao.semaforos.setdefault(host, asyncio.Semaphore(politica.concorrencia))
@@ -297,7 +457,7 @@ async def requisitar(
                     ultimo_erro = "resposta vazia ou fora do formato JSON"
                 else:
                     if usar_cache and r.status_code == 200:
-                        _cache.gravar(chave, url_completa, dados, ttl)
+                        await asyncio.to_thread(_cache.gravar, chave, url_completa, dados, ttl)
                     return Resposta(dados, url_completa, r.status_code, datetime.now(timezone.utc))
             elif r.status_code in _REPETIVEIS:
                 ultimo_erro = f"HTTP {r.status_code}"
