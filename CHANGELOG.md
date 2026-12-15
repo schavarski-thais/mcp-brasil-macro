@@ -9,6 +9,7 @@
 - **ComexStat sem travar o painel.** Com o cache frio, `painel(tema="geral")` levava cerca de 150 s, por causa dos 20 s exigidos entre chamadas ao ComexStat, e estourava o tempo limite dos clientes MCP. Agora os totais de comércio exterior dão 25 s à API oficial; se ela não responder nesse prazo, a resposta usa o Ipeadata e a consulta oficial termina em segundo plano. O painel frio caiu para cerca de 27 s.
 - **Rótulo da fonte no fallback.** A coluna `fonte` mostra "MDIC/Secex via IPEA/Ipeadata" quando os dados vêm do Ipeadata. Antes, o catálogo sobrescrevia o rótulo com "ComexStat".
 - **`comparar_series` com períodos incompletos.** Ao agregar com `soma` ou `media`, o período ainda em curso (ou com meses faltando) é omitido, porque não se compara aos demais. Com `ultimo`, ele fica e vem com uma nota. Com `transformacao`, cada série agora é buscada uma vez só.
+- **Descrições das ferramentas sem indentação.** Antes do Python 3.13, as docstrings mantinham a indentação do código, e esses espaços iam no contexto do modelo em cada descrição.
 - **Versão única.** O servidor anuncia a versão do pacote (antes dizia 0.1.0) e o User-Agent usa a mesma.
 
 ### Desempenho e recursos
