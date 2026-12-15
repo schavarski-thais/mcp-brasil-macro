@@ -1,0 +1,23 @@
+name: Publicar no MCP Registry
+
+# Disparo manual. Rode depois que a versao do server.json ja estiver no PyPI.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar mcp-publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+      - name: Login com o OIDC do GitHub
+        run: ./mcp-publisher login github-oidc
+      - name: Publicar
+        run: ./mcp-publisher publish
