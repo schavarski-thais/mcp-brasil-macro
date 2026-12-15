@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import inspect
 import json
 from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable
@@ -80,6 +81,9 @@ def ferramenta(servidor, **opcoes: Any) -> Callable[[Callable[..., Awaitable[Any
             texto = resultado if isinstance(resultado, str) else encolher(resultado)
             return CallToolResult(content=[TextContent(type="text", text=texto)])
 
+        # Antes do Python 3.13 a docstring guarda a indentação do código; sem limpar, cada
+        # descrição levaria espaços inúteis ao contexto do modelo.
+        opcoes.setdefault("description", inspect.cleandoc(funcao.__doc__ or "") or None)
         servidor.tool(annotations=LEITURA, structured_output=False, **opcoes)(envolvida)
         return funcao
 

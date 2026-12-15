@@ -563,6 +563,7 @@ def test_rede_indicadores_por_uf(rodar):
         assert dados["linhas"][0][2] is not None, indicador
 
 
+@pytest.mark.rede
 def test_rede_pnad_por_uf_e_safra_e_populacao(rodar):
     from brasil_macro import catalogo
 
