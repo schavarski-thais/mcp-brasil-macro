@@ -113,7 +113,9 @@ async def obter_dados(ind: Indicador, inicio: date | None = None, fim: date | No
     serie = await fonte.buscar(ind, inicio, fim)
     serie.id = ind.id
     serie.nome = ind.nome
-    serie.fonte = rotulo_fonte(ind)
+    if serie.fonte in ("", fonte.rotulo):
+        serie.fonte = rotulo_fonte(ind)
+    # Senão o buscador recorreu a outra origem (ex.: ComexStat fora do ar, dados do Ipeadata): vale o que ele disse.
     serie.periodicidade = ind.periodicidade
     if ind.unidade:
         serie.unidade = ind.unidade

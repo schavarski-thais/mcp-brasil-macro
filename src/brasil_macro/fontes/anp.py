@@ -6,6 +6,7 @@ então a lista de arquivos é lida da página oficial da série histórica e nã
 
 from __future__ import annotations
 
+import asyncio
 import csv
 import io
 import re
@@ -115,6 +116,10 @@ def ler_csv(corpo: bytes) -> list[dict[str, str]]:
     return list(leitor)
 
 
+def _coletas_do_produto(corpo: bytes, nome_csv: str) -> list[Coleta]:
+    return [c for linha in ler_csv(corpo) if linha.get("Produto", "").strip() == nome_csv if (c := _coleta(linha))]
+
+
 def _coleta(linha: dict[str, str]) -> Coleta | None:
     try:
         valor = float(linha.get("Valor de Venda", "").strip().replace(",", "."))
@@ -153,7 +158,8 @@ async def coletas(produto: str, ano: int, mes: int) -> tuple[list[Coleta], str, 
     hoje = date.today()
     recente = (hoje.year * 12 + hoje.month) - (ano * 12 + mes) <= 2
     r = await requisitar(url, ttl=TTL_MEDIO if recente else TTL_LONGO, tempo_limite=180)
-    cs = [c for linha in ler_csv(r.corpo) if linha.get("Produto", "").strip() == nome_csv if (c := _coleta(linha))]
+    # O CSV tem vários MB: a leitura roda fora do laço de eventos.
+    cs = await asyncio.to_thread(_coletas_do_produto, r.corpo, nome_csv)
     if not cs:
         raise ErroFonte(f"O arquivo da ANP de {mes:02d}/{ano} não tem coletas válidas de {produto}.")
     return cs, url, r.consultado_em

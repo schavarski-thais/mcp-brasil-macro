@@ -10,7 +10,16 @@ from typing import Any
 from .. import catalogo
 from ..catalogo import Indicador
 from ..modelos import Serie, data_opcional, deslocar_meses, rotulo_periodo
-from ..transformacoes import AGREGACOES, FOLGA_DIAS, TRANSFORMACOES, agregar, aplicar, mais_baixa
+from ..transformacoes import (
+    AGREGACOES,
+    FOLGA_DIAS,
+    TRANSFORMACOES,
+    agregar,
+    aplicar,
+    inicio_do_periodo,
+    mais_baixa,
+    periodos_incompletos,
+)
 from ._comum import arredondar, ferramenta, tabela
 
 _PADRAO_ULTIMOS = {"diaria": 30, "mensal": 24, "trimestral": 12, "anual": 10}
@@ -171,7 +180,7 @@ def registrar(servidor) -> None:
         transformacao: str | None = None,
         agregacao: str | None = None,
     ) -> dict[str, Any]:
-        """Indicadores do catálogo lado a lado, alinhados por período (2 a 12).
+        """Indicadores do catálogo lado a lado, alinhados por período (até 12).
 
         As periodicidades precisam ser iguais, a menos que `agregacao` seja informada: aí as séries mais frequentes são convertidas para a mais baixa do grupo.
 
@@ -201,8 +210,20 @@ def registrar(servidor) -> None:
             d_ini_busca = referencia - timedelta(days=int((ultimos + 3) * _DIAS_POR_PERIODO[alvo]) + 15)
         else:
             d_ini_busca = d_ini
+        # Transformações (menos base_100) precisam de histórico antes do início: busca tudo de uma vez.
+        com_folga = bool(transformacao) and transformacao != "base_100"
         series = await asyncio.gather(
-            *(carregar_serie(i, d_ini_busca, d_fim, None, None) for i in inds), return_exceptions=True
+            *(
+                carregar_serie(
+                    i,
+                    d_ini_busca - timedelta(days=FOLGA_DIAS[i.periodicidade]) if com_folga else d_ini_busca,
+                    d_fim,
+                    None,
+                    None,
+                )
+                for i in inds
+            ),
+            return_exceptions=True,
         )
         colunas: list[dict[str, Any]] = []
         tabelas: list[dict[date, float | None]] = []
@@ -214,16 +235,25 @@ def registrar(servidor) -> None:
                 continue
             obs, unidade = serie.observacoes, serie.unidade
             if ind.periodicidade != alvo:
-                obs = agregar(obs, ind.periodicidade, alvo, agregacao or "ultimo")
-                notas.append(f"{ind.id}: convertido de {ind.periodicidade} para {alvo} por {agregacao}.")
+                metodo = agregacao or "ultimo"
+                incompletos = periodos_incompletos(obs, ind.periodicidade, alvo)
+                obs = agregar(obs, ind.periodicidade, alvo, metodo)
+                notas.append(f"{ind.id}: convertido de {ind.periodicidade} para {alvo} por {metodo}.")
+                if metodo != "ultimo":
+                    # Soma ou média de um período parcial não se compara à dos períodos cheios.
+                    obs = [(d, v) for d, v in obs if d not in incompletos]
+                # O primeiro período costuma ser parcial só porque a busca começou no meio dele: não vale aviso.
+                recentes = sorted(d for d in incompletos if d >= d_ini_busca and d != inicio_do_periodo(d_ini_busca, alvo))
+                if recentes:
+                    rotulos = ", ".join(rotulo_periodo(d, alvo) for d in recentes)
+                    if metodo == "ultimo":
+                        notas.append(f"{ind.id}: {rotulos} ainda incompleto; o valor é o último disponível no período.")
+                    else:
+                        notas.append(
+                            f"{ind.id}: {rotulos} omitido por estar incompleto ({metodo} de período parcial "
+                            "não é comparável aos demais)."
+                        )
             if transformacao:
-                if transformacao != "base_100":
-                    extra = await carregar_serie(
-                        ind, d_ini_busca - timedelta(days=FOLGA_DIAS[ind.periodicidade]), d_fim, None, None
-                    )
-                    obs = extra.observacoes
-                    if ind.periodicidade != alvo:
-                        obs = agregar(obs, ind.periodicidade, alvo, agregacao or "ultimo")
                 obs, unidade = aplicar(transformacao, obs, alvo, unidade)
                 obs = [(d, arredondar(v)) for d, v in obs if d >= d_ini_busca]
             colunas.append(

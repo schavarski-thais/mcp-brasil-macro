@@ -181,6 +181,45 @@ def inicio_do_periodo(d: date, periodicidade: str) -> date:
     return d
 
 
+def fim_do_periodo(inicio: date, periodicidade: str) -> date:
+    meses = {"mensal": 1, "trimestral": 3, "anual": 12}.get(periodicidade)
+    if meses is None:
+        return inicio
+    return deslocar_meses(date(inicio.year, inicio.month, 1), meses) - timedelta(days=1)
+
+
+# Quantos períodos da origem cabem em um do destino (para origens não diárias).
+_SUBPERIODOS = {("mensal", "trimestral"): 3, ("mensal", "anual"): 12, ("trimestral", "anual"): 4}
+# Folga, em dias, entre a última observação diária e o fim do período (fins de semana e feriados).
+_FOLGA_DIARIA = 5
+
+
+def periodos_incompletos(obs: list[Observacao], origem: str, destino: str, hoje: date | None = None) -> set[date]:
+    """Inícios dos períodos do destino que a série de origem ainda não cobre por inteiro.
+
+    Ex.: dezembro em curso numa série diária agregada para mensal, ou um trimestre com só
+    dois meses divulgados. Somas e médias desses períodos não são comparáveis às dos demais.
+    """
+    if origem == destino:
+        return set()
+    hoje = hoje or date.today()
+    grupos: dict[date, set[date]] = {}
+    for d, _ in _validas(obs):
+        grupos.setdefault(inicio_do_periodo(d, destino), set()).add(d)
+    incompletos: set[date] = set()
+    for inicio, datas in grupos.items():
+        fim = fim_do_periodo(inicio, destino)
+        if origem == "diaria":
+            if fim >= hoje or (fim - max(datas)).days > _FOLGA_DIARIA:
+                incompletos.add(inicio)
+        else:
+            esperado = _SUBPERIODOS.get((origem, destino))
+            subperiodos = {inicio_do_periodo(d, origem) for d in datas}
+            if esperado and len(subperiodos) < esperado:
+                incompletos.add(inicio)
+    return incompletos
+
+
 def mais_baixa(periodicidades: list[str]) -> str:
     return max(periodicidades, key=lambda p: _ORDEM[p])
 

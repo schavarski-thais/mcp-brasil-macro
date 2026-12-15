@@ -17,7 +17,7 @@ from datetime import date, datetime
 from typing import Any, Awaitable, Callable
 
 from ..catalogo import Indicador, fonte_de_dados, normalizar
-from ..http import TTL_CURTO, TTL_MEDIO, ErroFonte, Resposta, requisitar
+from ..http import TTL_HORA, TTL_MEDIO, ErroFonte, Resposta, requisitar
 from ..modelos import Observacao, Serie, interpretar_data
 
 ROTULO_RTN = "Tesouro Nacional/RTN"
@@ -582,7 +582,8 @@ def ler_cotacoes_td(corpo: bytes) -> tuple[dict[tuple[str, date], list[CotacaoTD
 async def dados_tesouro_direto() -> DadosTD:
     """Baixa (ou reaproveita) o CSV de taxas do Tesouro Direto, com mais de 14 MB."""
     recurso = await recurso_ckan(_TD_CONJUNTO, _TD_RECURSO, "CSV")
-    r = await _uma_vez(f"baixar:{recurso.url}", lambda: requisitar(recurso.url, ttl=TTL_CURTO, tempo_limite=180.0))
+    # O CSV tem mais de 14 MB e o Tesouro o atualiza uma vez por dia útil: uma hora de cache basta.
+    r = await _uma_vez(f"baixar:{recurso.url}", lambda: requisitar(recurso.url, ttl=TTL_HORA, tempo_limite=180.0))
     try:
         por_titulo, datas = await _memorizado(("td", r.url, r.consultado_em), lambda: ler_cotacoes_td(r.corpo))
     except Exception as erro:

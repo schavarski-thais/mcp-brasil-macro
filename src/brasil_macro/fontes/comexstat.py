@@ -345,6 +345,40 @@ def combinar(tipo: str, exportacoes: dict[date, float], importacoes: dict[date, 
     raise ValueError(f"Tipo de total desconhecido: {tipo!r}. Use {', '.join(_NOMES_SERIE)}.")
 
 
+# Prazo para a API oficial entregar os totais antes de a resposta recorrer ao Ipeadata.
+PRAZO_API_TOTAIS = 25.0
+
+# Referências às consultas que seguem depois do prazo; sem elas, o coletor de lixo poderia descartá-las.
+_tarefas: set[asyncio.Task[Any]] = set()
+
+
+def _em_segundo_plano(corotina: Any) -> asyncio.Task[Any]:
+    tarefa = asyncio.ensure_future(corotina)
+    _tarefas.add(tarefa)
+
+    def concluir(t: asyncio.Task[Any]) -> None:
+        _tarefas.discard(t)
+        if not t.cancelled():
+            t.exception()  # falha de quem ninguém mais espera não vira aviso no stderr
+
+    tarefa.add_done_callback(concluir)
+    return tarefa
+
+
+async def _totais_oficiais(
+    necessarios: list[str], tentativas: int
+) -> tuple[dict[str, dict[date, float]], str, datetime | None, bool]:
+    """Totais pela API do ComexStat: (séries por fluxo, URL, momento da consulta, se veio de cópia vencida)."""
+    ultimo = await ultimo_mes_disponivel()
+    series: dict[str, dict[date, float]] = {}
+    url, consultado, defasada = "", None, False
+    for fluxo in necessarios:
+        series[fluxo], consulta = await _totais_api(fluxo, ultimo, tentativas)
+        url, consultado = url or consulta.url, consultado or consulta.consultado_em
+        defasada = defasada or consulta.desatualizado
+    return series, url, consultado, defasada
+
+
 async def serie_totais(tipo: str, inicio: date | None = None, fim: date | None = None, tentativas: int = 3) -> Serie:
     """Totais mensais do Brasil em US$ milhões FOB (exportacoes, importacoes, saldo ou corrente)."""
     if tipo not in _NOMES_SERIE:
@@ -353,23 +387,32 @@ async def serie_totais(tipo: str, inicio: date | None = None, fim: date | None =
     notas: list[str] = []
     series: dict[str, dict[date, float]] = {}
     url, consultado, defasada = "", None, False
+    # A API oficial exige 20 s entre chamadas e o histórico de um fluxo pede duas; com o cache frio,
+    # um saldo levava mais de um minuto e estourava o tempo limite dos clientes MCP. A consulta
+    # oficial ganha um prazo; se não cumprir, a resposta sai do Ipeadata e a consulta oficial segue
+    # em segundo plano, deixando o cache pronto para a próxima chamada.
+    oficial = _em_segundo_plano(_totais_oficiais(necessarios, tentativas))
     try:
-        ultimo = await ultimo_mes_disponivel()
-        for fluxo in necessarios:
-            series[fluxo], consulta = await _totais_api(fluxo, ultimo, tentativas)
-            url, consultado = url or consulta.url, consultado or consulta.consultado_em
-            defasada = defasada or consulta.desatualizado
+        series, url, consultado, defasada = await asyncio.wait_for(asyncio.shield(oficial), PRAZO_API_TOTAIS)
         rotulo = ROTULO
-    except ErroFonte as erro:
-        # A API oficial não cedeu: usa as séries SECEX do Ipeadata (mesmo órgão, defasagem de semanas).
-        series.clear()
+    except (ErroFonte, TimeoutError) as erro:
+        if oficial.done():
+            motivo = f"não respondeu ({str(erro)[:140]})"
+        else:
+            motivo = (
+                f"não respondeu em {PRAZO_API_TOTAIS:.0f} s; a consulta continua em segundo plano e a próxima "
+                "chamada deve trazer os dados oficiais"
+            )
+        # Usa as séries SECEX do Ipeadata (mesmo órgão, defasagem de semanas).
+        series = {}
+        url, consultado, defasada = "", None, False
         for fluxo in necessarios:
             series[fluxo], url_ipea, quando, velha = await _totais_ipea(fluxo)
             url, consultado = url or url_ipea, consultado or quando
             defasada = defasada or velha
         rotulo = "MDIC/Secex via IPEA/Ipeadata"
         notas.append(
-            f"A API do ComexStat não respondeu ({str(erro)[:140]}). Estes valores vêm das séries SECEX12_XVTOT12 e "
+            f"A API do ComexStat {motivo}. Estes valores vêm das séries SECEX12_XVTOT12 e "
             "SECEX12_MVTOT12 do Ipeadata, que reproduzem os totais da Secex mas podem estar defasadas em semanas e "
             "não incorporam as revisões mais recentes."
         )

@@ -95,13 +95,16 @@ Cada resultado traz fonte, código, unidade, periodicidade e data da consulta.
 |---|---|
 | `BRASIL_MACRO_CACHE_DIR` | Pasta do cache SQLite (padrão: pasta de cache do usuário) |
 | `BRASIL_MACRO_SEM_CACHE=1` | Desliga o cache |
+| `BRASIL_MACRO_CACHE_MAX_MB` | Teto do cache em disco, em MB (padrão: 1024). Acima dele, as respostas mais antigas são apagadas |
 | `BRASIL_MACRO_INCLUIR_PRIVADOS=1` | Habilita séries de produtores privados distribuídas por órgão oficial (IGP-M e IGP-DI da FGV, Confiança do Consumidor da Fecomercio, consumo de energia da Eletrobras). **Desligado por padrão** |
 
 ## Cache e limites das fontes
 
-- Respostas ficam em cache (15 min para séries diárias e expectativas, 6 h para mensais e trimestrais, 7 dias para metadados). Se a fonte cair, o servidor entrega o cache vencido e avisa.
+- Respostas ficam em cache (15 min para séries diárias e expectativas, 6 h para mensais e trimestrais, 7 dias para metadados). Se a fonte cair, o servidor entrega o cache vencido e avisa no campo `aviso_fonte_fora_do_ar` da resposta, qualquer que seja a fonte.
+- O cache se poda sozinho: respostas vencidas há mais de 30 dias são apagadas, e acima do teto (`BRASIL_MACRO_CACHE_MAX_MB`) saem as mais antigas.
+- Pedidos iguais feitos ao mesmo tempo compartilham uma única ida à rede.
 - Cada servidor remoto tem limite de concorrência e espaçamento entre chamadas.
-- **ComexStat** recusa requisições (HTTP 429) de forma irregular. A ferramenta `comercio_exterior` repete a consulta e devolve erro claro se não passar; vale tentar de novo em instantes. Os indicadores `exportacoes`, `importacoes`, `saldo_comercial` e `corrente_comercio` usam o Ipeadata (mesma fonte, MDIC/Secex, com defasagem) quando o ComexStat não responde.
+- **ComexStat** recusa requisições (HTTP 429) de forma irregular. A ferramenta `comercio_exterior` repete a consulta e devolve erro claro se não passar; vale tentar de novo em instantes. Os indicadores `exportacoes`, `importacoes`, `saldo_comercial` e `corrente_comercio` usam o Ipeadata (mesma fonte, MDIC/Secex, com defasagem) quando o ComexStat não responde em 25 s; nesse caso a consulta ao ComexStat continua em segundo plano e a chamada seguinte já traz os dados oficiais do cache.
 - A API de séries temporais do Tesouro Transparente está fora do ar (404). RTN e dívida usam as planilhas publicadas no portal de dados abertos, resolvidas a cada consulta.
 - **ANP**: cada mês é um CSV de vários MB (um por tipo de combustível). A lista de arquivos é lida da página da série histórica, porque os nomes mudam de um ano para outro. Meses passados ficam em cache por 7 dias e o mês corrente e o anterior por 6 h. Os preços são médias simples das coletas, sem ponderar pelo volume vendido. A série mensal de cada combustível sem período informado cobre os últimos 24 meses publicados.
 - **CVM, informe diário**: cada mês é um zip de cerca de 10 MB, então a primeira consulta de um período é lenta. Meses com mais de dois meses de idade ficam em cache por 7 dias; os recentes, por 6 h.
