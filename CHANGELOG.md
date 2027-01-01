@@ -1,6 +1,6 @@
 # Changelog
 
-## Não publicado
+## 0.1.3
 
 ### Correções
 
