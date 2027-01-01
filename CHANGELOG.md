@@ -17,6 +17,7 @@
 - O validador do catálogo compara o nome oficial de cada série com o registrado em `scripts/nomes_sgs.json`, e o job semanal reprova quando divergem.
 - O job semanal repete em 1 h os testes de rede que falharam e só reprova se a falha continuar.
 - Transferegov, CVM e BNDES são testados separadamente.
+- Se o BNDES não aceitar conexão, o teste dele é pulado com um aviso em vez de reprovar o job.
 - `conferir_sidra.py` deixa de marcar o PIB anual como série parada.
 - `actions/checkout` e `actions/setup-python` atualizadas para a v7.
 

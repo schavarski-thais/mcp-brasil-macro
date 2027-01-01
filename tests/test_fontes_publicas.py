@@ -5,6 +5,7 @@ Offline: as respostas das fontes são substituídas por dados fabricados. Os tes
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import zipfile
@@ -15,6 +16,7 @@ import pytest
 from mcp import Client
 
 from brasil_macro.fontes import ckan, cvm, ibge, localidades, transferegov
+from brasil_macro.http import ErroFonte
 from brasil_macro.server import criar_servidor
 
 
@@ -535,9 +537,44 @@ def test_rede_cvm_cadastro(rodar):
     assert any(r["subclasses"] for r in registros)
 
 
+# Só a falta de conexão. Endereço que deixou de existir (falha de DNS), erro HTTP e formato
+# diferente continuam reprovando.
+_SEM_CONEXAO = ("(ConnectTimeout)", "(ConnectError: All connection attempts failed)")
+
+
+def _pular_se_sem_conexao(erro: ErroFonte, capsys) -> None:
+    """Vira teste pulado, com aviso no GitHub Actions; qualquer outra falha é relançada."""
+    if not any(sinal in str(erro) for sinal in _SEM_CONEXAO):
+        raise erro
+    with capsys.disabled():
+        print(f"\n::warning::Fonte sem conexão, teste pulado: {erro}")
+    pytest.skip(f"sem conexão: {erro}")
+
+
+@pytest.mark.parametrize(
+    "motivo, pula",
+    [
+        ("ConnectTimeout", True),
+        ("ConnectError: All connection attempts failed", True),
+        ("ConnectError: [Errno -2] Name or service not known", False),
+        ("HTTP 503", False),
+    ],
+)
+def test_so_falta_de_conexao_pula_o_teste(capsys, monkeypatch, motivo, pula):
+    monkeypatch.setattr(capsys, "disabled", contextlib.nullcontext)  # aviso de mentira não vai para o Actions
+    erro = ErroFonte(f"Não foi possível consultar exemplo.gov.br após 2 tentativas ({motivo}).")
+    with pytest.raises(pytest.skip.Exception if pula else ErroFonte):
+        _pular_se_sem_conexao(erro, capsys)
+    assert ("::warning::" in capsys.readouterr().out) is pula
+
+
+# O BNDES às vezes não aceita conexão a partir dos servidores do GitHub, mesmo respondendo de fora.
 @pytest.mark.rede
-def test_rede_bndes(rodar):
-    total, _, _ = rodar(ckan.buscar("bndes", "desembolsos", 3))
+def test_rede_bndes(rodar, capsys):
+    try:
+        total, _, _ = rodar(ckan.buscar("bndes", "desembolsos", 3))
+    except ErroFonte as erro:
+        _pular_se_sem_conexao(erro, capsys)
     assert total > 0
 
 
