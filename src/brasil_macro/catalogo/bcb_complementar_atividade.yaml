@@ -74,11 +74,12 @@ indicadores:
     sgs: 29606
     aliases: [ibc servicos dessazonalizado]
 
-  - id: pessoal_ocupado_total
-    nome: Pessoal ocupado total (indústria)
+  - id: emprego_formal_industria_transformacao
+    nome: Estoque de empregos formais — indústria de transformação, com ajuste sazonal (Novo CAGED)
     subtema: trabalho
-    unidade: milhões de pessoas
+    unidade: unidades
     periodicidade: mensal
-    sgs: 28785
-    aliases: [pessoal ocupado, empregados industria]
-    notas: Pesquisa industrial mensal do IBGE, divulgada pelo BCB; unidade em milhões, conforme a série.
+    sgs: 28787
+    produtor: Ministério do Trabalho e Emprego
+    aliases: [empregados industria, emprego industrial, emprego com carteira na industria]
+    notas: Vínculos com carteira assinada; não mede o pessoal ocupado total. Use transformacao=diferenca para aproximar o saldo mensal de vagas.

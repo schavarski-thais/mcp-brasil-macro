@@ -486,7 +486,7 @@ indicadores:
     unidade: "% a.a."
     periodicidade: mensal
     sgs: 20774
-    aliases: [juros do financiamento imobiliario, juros do imobiliario]
+    aliases: [juros do financiamento imobiliario, juros do imobiliario, juros financiamento imobiliario, taxa imobiliario]
 
   - id: credito_juros_pj_capital_giro
     nome: Taxa média de juros das operações de crédito com recursos livres — Pessoas jurídicas — Capital de giro total

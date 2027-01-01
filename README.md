@@ -7,7 +7,7 @@
 <!-- mcp-name: io.github.schavarski-thais/mcp-brasil-macro -->
 mcp-name: io.github.schavarski-thais/mcp-brasil-macro
 
-> **English:** MCP (Model Context Protocol) server with official Brazilian macroeconomic data: Selic and Copom, IPCA inflation, Focus survey, GDP, unemployment, exchange rate (PTAX), public debt, fiscal results, trade, fuel prices and investment funds. Sources: Banco Central (SGS), IBGE (SIDRA), Tesouro Nacional, IPEA, MDIC, ANP, CVM. 476 curated indicators. Works with Claude Code, Claude Desktop and any MCP client over stdio. Docs below are in Portuguese.
+> **English:** MCP (Model Context Protocol) server with official Brazilian macroeconomic data: Selic and Copom, IPCA inflation, Focus survey, GDP, unemployment, exchange rate (PTAX), public debt, fiscal results, trade, fuel prices and investment funds. Sources: Banco Central (SGS), IBGE (SIDRA), Tesouro Nacional, IPEA, MDIC, ANP, CVM. 475 curated indicators. Works with Claude Code, Claude Desktop and any MCP client over stdio. Docs below are in Portuguese.
 
 Servidor MCP (stdio) com dados macroeconômicos do Brasil, **somente de fontes oficiais**:
 Banco Central (SGS, Focus, PTAX, Copom), IBGE (SIDRA), Tesouro Nacional (RTN, dívida, SICONFI),
@@ -17,7 +17,7 @@ fundos), IBGE (localidades) e os portais de dados abertos do BNDES e da ANEEL.
 
 Cobre política monetária, inflação (com as quebras do IPCA), atividade, mercado de trabalho,
 política fiscal (resultado primário, NFSP, dívida), crédito, setor externo, comércio exterior,
-preços de combustíveis, emendas parlamentares, fundos de investimento e divisão territorial. O catálogo curado tem **476 indicadores oficiais** (mais 12 de produtores
+preços de combustíveis, emendas parlamentares, fundos de investimento e divisão territorial. O catálogo curado tem **475 indicadores oficiais** (mais 12 de produtores
 privados, desativados por padrão); o que estiver fora dele se alcança pelas ferramentas
 genéricas (`sgs_serie`, `sidra_consulta`, `ipea_serie`).
 

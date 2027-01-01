@@ -40,6 +40,11 @@ TAMANHO_MAXIMO_PADRAO_MB = 1024  # teto do cache em disco; BRASIL_MACRO_CACHE_MA
 
 _REPETIVEIS = {429, 500, 502, 503, 504}
 
+# Fonte que não aceita conexão raramente volta em segundos: prazo e tentativas menores
+# que os de uma resposta lenta, para quem consulta não esperar minutos por um erro.
+TEMPO_CONEXAO = 10.0
+TENTATIVAS_CONEXAO = 2
+
 
 class ErroFonte(RuntimeError):
     """Falha ao consultar uma fonte oficial; a mensagem já está pronta para o usuário."""
@@ -422,6 +427,7 @@ async def _ir_a_rede(
     semaforo = sessao.semaforos.setdefault(host, asyncio.Semaphore(politica.concorrencia))
     extras = dict(cabecalhos or {})
     ultimo_erro = "sem resposta"
+    falhas_conexao = 0
 
     for tentativa in range(1, tentativas + 1):
         espera = min(2.0 ** (tentativa - 1), 8.0)
@@ -438,12 +444,16 @@ async def _ir_a_rede(
                         json=json_corpo,
                         content=corpo,
                         headers=extras or None,
-                        timeout=tempo_limite,
+                        timeout=httpx.Timeout(tempo_limite, connect=min(TEMPO_CONEXAO, tempo_limite)),
                     )
                 finally:
                     sessao.ultimo[host] = time.monotonic()
         except httpx.HTTPError as erro:
             ultimo_erro = f"{type(erro).__name__}: {erro}".rstrip(": ")
+            if isinstance(erro, (httpx.ConnectError, httpx.ConnectTimeout)):
+                falhas_conexao += 1
+                if falhas_conexao >= TENTATIVAS_CONEXAO:
+                    break
         else:
             if r.status_code == 304:
                 # A API do BCB às vezes devolve 304 sem corpo a quem não mandou
@@ -480,5 +490,5 @@ async def _ir_a_rede(
             desatualizado=True,
         )
     raise ErroFonte(
-        f"Não foi possível consultar {host} após {tentativas} tentativas ({ultimo_erro}). URL: {url_completa}"
+        f"Não foi possível consultar {host} após {tentativa} tentativas ({ultimo_erro}). URL: {url_completa}"
     )

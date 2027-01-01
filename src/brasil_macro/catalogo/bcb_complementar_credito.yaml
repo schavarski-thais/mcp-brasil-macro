@@ -18,12 +18,13 @@ indicadores:
     aliases: [juros pf livres, taxa credito pf]
 
   - id: credito_juros_financiamento_imobiliario_pf
-    nome: Taxa média de juros — financiamento imobiliário, pessoa física
+    nome: Taxa média de juros — financiamento imobiliário com taxas de mercado, pessoa física
     subtema: juros
     unidade: "% a.a."
     periodicidade: mensal
     sgs: 20772
-    aliases: [juros financiamento imobiliario, taxa imobiliario]
+    aliases: [juros imobiliario de mercado, taxa imobiliaria de mercado]
+    notas: Só as operações a taxas de mercado. Para o financiamento imobiliário total (inclui taxas reguladas), use credito_juros_pf_imobiliario.
 
   - id: credito_inadimplencia_pf_cartao_parcelado
     nome: Inadimplência — cartão de crédito parcelado (pessoa física)

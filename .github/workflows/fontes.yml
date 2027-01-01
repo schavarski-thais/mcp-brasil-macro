@@ -11,24 +11,33 @@ jobs:
   rede:
     name: Testes contra as APIs e conferência do catálogo
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     env:
       BRASIL_MACRO_SEM_CACHE: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
       - run: python -m pip install -e ".[dev]"
+      # Fontes oficiais caem por algumas horas: só o que continuar falhando 1 h depois reprova o job.
       - name: Testes de rede
-        run: python -m pytest -m rede
+        run: |
+          python -m pytest -m rede && exit 0
+          echo "::warning::Testes de rede falharam; nova tentativa em 1 h só nos que falharam."
+          sleep 3600
+          python -m pytest -m rede --last-failed --last-failed-no-failures none
       # As conferências do catálogo usam heurísticas (ex.: "série parada") que dão falso positivo
       # em séries de divulgação lenta; por isso entram como relatório e não reprovam o job.
+      # A exceção é o nome oficial diferente do registrado (código de saída 3): a série
+      # pode estar devolvendo outro dado.
       - name: Códigos SGS do catálogo
         if: always()
-        continue-on-error: true
-        run: python scripts/validar_catalogo.py
+        run: |
+          codigo=0
+          python scripts/validar_catalogo.py || codigo=$?
+          if [ "$codigo" = 3 ]; then exit 1; fi
       - name: Indicadores do IBGE no catálogo
         if: always()
         continue-on-error: true
