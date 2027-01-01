@@ -18,7 +18,7 @@ from ..http import TTL_LONGO, TTL_MEDIO, ErroFonte, Resposta, requisitar
 from ..modelos import Observacao, Serie
 
 ROTULO = "IPEA/Ipeadata"
-_BASE = "http://www.ipeadata.gov.br/api/odata4/"
+_BASE = "https://www.ipeadata.gov.br/api/odata4/"
 _TTL_LISTA = 24 * 3600
 
 BASES = {"macro": "Macroeconômico", "regional": "Regional", "social": "Social"}

@@ -1,5 +1,25 @@
 # Changelog
 
+## Não publicado
+
+### Correções
+
+- **Indicadores que devolviam outro dado.**
+  - `multiplicador_monetario` devolvia um componente do cálculo (SGS 7530, cerca de 0,53); agora usa o multiplicador (SGS 7534, cerca de 1,47).
+  - `pessoal_ocupado_total` devolvia o emprego formal na agropecuária (SGS 28785), rotulado como indústria e em milhões. Saiu; no lugar entra `emprego_formal_industria_transformacao` (SGS 28787, vínculos, com ajuste sazonal).
+  - `divida_liquida_governo_federal_pib` devolvia só a parte do Banco Central (SGS 4505, cerca de -0,9% do PIB). Saiu; o indicador certo é `dlsp_governo_federal_bc_pib` (SGS 4503), que passa a responder pelos mesmos apelidos.
+  - `credito_juros_financiamento_imobiliario_pf` (SGS 20772) agora diz no nome que são as taxas de mercado, e os apelidos genéricos passaram para o total (`credito_juros_pf_imobiliario`).
+- **Fonte fora do ar falha em segundos.** A conexão tem 10 s de prazo e 2 tentativas; antes eram 60 s ou mais e 4 tentativas, cerca de 4 min por consulta. Respostas lentas mantêm o prazo anterior.
+- **Ipeadata por HTTPS**, sem passar pelo redirecionamento.
+
+### Projeto
+
+- O validador do catálogo compara o nome oficial de cada série com o registrado em `scripts/nomes_sgs.json`, e o job semanal reprova quando divergem.
+- O job semanal repete em 1 h os testes de rede que falharam e só reprova se a falha continuar.
+- Transferegov, CVM e BNDES são testados separadamente.
+- `conferir_sidra.py` deixa de marcar o PIB anual como série parada.
+- `actions/checkout` e `actions/setup-python` atualizadas para a v7.
+
 ## 0.1.2
 
 ### Correções

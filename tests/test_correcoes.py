@@ -314,3 +314,31 @@ def test_fonte_alternativa_do_buscador_nao_e_sobrescrita(monkeypatch, rodar):
     assert "Ipeadata" in rodar(catalogo.obter_dados(ind)).fonte
     monkeypatch.setattr(cx, "serie_totais", normal)
     assert rodar(catalogo.obter_dados(ind)).fonte == catalogo.rotulo_fonte(ind)
+
+
+# ------------------------------------------------------------- fonte que não aceita conexão
+
+
+@pytest.mark.parametrize(
+    "erro, esperadas",
+    [(httpx.ConnectError, 2), (httpx.ConnectTimeout, 2), (httpx.ReadTimeout, 4)],
+)
+def test_falha_de_conexao_desiste_antes(monkeypatch, rodar, erro, esperadas):
+    chamadas: list[float] = []
+
+    async def tratador(request: httpx.Request) -> httpx.Response:
+        chamadas.append(request.extensions["timeout"]["connect"])
+        raise erro("fora do ar", request=request)
+
+    def cliente(*args, **kwargs):
+        kwargs["transport"] = httpx.MockTransport(tratador)
+        return _CLIENTE_REAL(*args, **kwargs)
+
+    async def sem_espera(_segundos):
+        return None
+
+    monkeypatch.setattr(http.httpx, "AsyncClient", cliente)
+    monkeypatch.setattr(http.asyncio, "sleep", sem_espera)
+    with pytest.raises(http.ErroFonte, match=f"após {esperadas} tentativas"):
+        rodar(http.requisitar("https://exemplo.gov.br/dados", ttl=0, tempo_limite=180))
+    assert chamadas == [http.TEMPO_CONEXAO] * esperadas

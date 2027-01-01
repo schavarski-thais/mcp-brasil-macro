@@ -4,6 +4,8 @@ Para cada indicador com chave `sgs` (inclusive os de produtor privado), consulta
 os metadados oficiais (serviço SOAP do SGS: nome, unidade e periodicidade) e a
 última observação (API JSON, janela recente) e aponta:
 
+  - nome oficial diferente do registrado em `nomes_sgs.json` (ou código sem registro),
+    que é como aparece um indicador apontando para a série errada;
   - periodicidade do catálogo diferente da oficial;
   - série parada: última observação mais velha que o limite da periodicidade
     (diária 15 dias, mensal 150, trimestral 300, anual 800);
@@ -16,12 +18,16 @@ unidade do catálogo e oficiais, e data e valor da última observação.
 
 Uso:
     python scripts/validar_catalogo.py [--tema TEMA] [--so-problemas] [--json]
-                                       [--sem-cache] [--concorrencia N]
+                                       [--sem-cache] [--concorrencia N] [--gravar-nomes]
+
+Ao incluir um indicador ou trocar o código, rode com --gravar-nomes e leia no diff de
+`nomes_sgs.json` se o nome oficial é mesmo o do dado que o catálogo promete.
 
 Falha de rede não derruba o script: o indicador sai como "não verificado".
 
 Código de saída: 0 = tudo verificado, sem problemas; 1 = há problemas;
-2 = nenhum problema encontrado, mas algum indicador não pôde ser verificado.
+2 = nenhum problema encontrado, mas algum indicador não pôde ser verificado;
+3 = há nome oficial diferente do registrado (vale sobre os demais).
 """
 
 from __future__ import annotations
@@ -33,6 +39,10 @@ import os
 import sys
 from dataclasses import asdict, dataclass, field
 from datetime import date, timedelta
+from pathlib import Path
+
+# Nome oficial de cada indicador SGS, conferido por uma pessoa: {id: {sgs, nome}}.
+ARQUIVO_NOMES = Path(__file__).with_name("nomes_sgs.json")
 
 # Idade máxima da última observação, em dias, antes de a série contar como parada.
 LIMITE_DIAS = {"diaria": 15, "mensal": 150, "trimestral": 300, "anual": 800}
@@ -67,6 +77,7 @@ class Resultado:
     idade_dias: int | None = None
     problemas: list[str] = field(default_factory=list)
     nao_verificado: list[str] = field(default_factory=list)
+    nome_divergente: bool = False
 
     @property
     def situacao(self) -> str:
@@ -139,6 +150,32 @@ def divergencias_de_unidade(catalogo: str, oficial: str) -> list[str]:
     return achados
 
 
+# --------------------------------------------------------------------- nomes
+
+
+def ler_nomes() -> dict[str, dict]:
+    return json.loads(ARQUIVO_NOMES.read_text(encoding="utf-8")) if ARQUIVO_NOMES.exists() else {}
+
+
+def divergencia_de_nome(registro: dict | None, codigo: int, oficial: str) -> str:
+    """Descreve a diferença entre o nome registrado e o oficial; vazio se conferem."""
+    if registro is None or registro["sgs"] != codigo:
+        return f"nome oficial sem registro para este código: {oficial!r}"
+    if " ".join(registro["nome"].split()) != " ".join(oficial.split()):
+        return f"nome oficial mudou: registrado {registro['nome']!r}, oficial {oficial!r}"
+    return ""
+
+
+def gravar_nomes(resultados: list[Resultado]) -> None:
+    """Regrava os nomes; o que não pôde ser consultado agora mantém o registro anterior."""
+    nomes = ler_nomes()
+    for r in resultados:
+        if r.nome_oficial:
+            nomes[r.id] = {"sgs": r.codigo, "nome": r.nome_oficial}
+    texto = json.dumps(dict(sorted(nomes.items())), ensure_ascii=False, indent=1)
+    ARQUIVO_NOMES.write_text(texto + "\n", encoding="utf-8", newline="\n")
+
+
 # ---------------------------------------------------------------- validação
 
 
@@ -158,7 +195,7 @@ async def _ultima_observacao(codigo: int, periodicidade: str, hoje: date):
     return validas[-1] if validas else None
 
 
-async def validar(ind, semaforo: asyncio.Semaphore, hoje: date) -> Resultado:
+async def validar(ind, semaforo: asyncio.Semaphore, hoje: date, nomes: dict[str, dict]) -> Resultado:
     from brasil_macro.fontes.sgs import metadados_sgs
     from brasil_macro.http import ErroFonte
 
@@ -184,6 +221,10 @@ async def validar(ind, semaforo: asyncio.Semaphore, hoje: date) -> Resultado:
             res.nome_oficial = meta["nome"]
             res.unidade_oficial = meta["unidade"]
             res.periodicidade_oficial = meta["periodicidade"]
+            divergencia = divergencia_de_nome(nomes.get(ind.id), res.codigo, res.nome_oficial)
+            if divergencia:
+                res.nome_divergente = True
+                res.problemas.append(divergencia)
             if meta["periodicidade"] != ind.periodicidade:
                 res.problemas.append(
                     f"periodicidade: catálogo {ind.periodicidade!r}, oficial {meta['periodicidade']!r} "
@@ -235,8 +276,9 @@ async def validar_todos(tema: str | None, concorrencia: int) -> list[Resultado]:
         indicadores = [i for i in indicadores if i.tema == alvo]
     semaforo = asyncio.Semaphore(concorrencia)
     hoje = date.today()
+    nomes = ler_nomes()
     try:
-        return list(await asyncio.gather(*(validar(i, semaforo, hoje) for i in indicadores)))
+        return list(await asyncio.gather(*(validar(i, semaforo, hoje, nomes) for i in indicadores)))
     finally:
         await fechar()
 
@@ -366,17 +408,24 @@ def main() -> int:
     parser.add_argument("--so-problemas", action="store_true", help="mostra só problemas e não verificados")
     parser.add_argument("--sem-cache", action="store_true", help="ignora o cache em disco e consulta tudo de novo")
     parser.add_argument("--concorrencia", type=int, default=5, help="consultas simultâneas (1 a 6; padrão 5)")
+    parser.add_argument("--gravar-nomes", action="store_true", help="registra os nomes oficiais atuais em nomes_sgs.json")
     args = parser.parse_args()
     if args.sem_cache:
         os.environ["BRASIL_MACRO_SEM_CACHE"] = "1"
 
     resultados = asyncio.run(validar_todos(args.tema, max(1, min(args.concorrencia, 6))))
+    if args.gravar_nomes:
+        gravar_nomes(resultados)
+        print(f"Nomes gravados em {ARQUIVO_NOMES}. Confira o diff.", file=sys.stderr)
+        return 0
     if args.json:
         imprimir_json(resultados, args.so_problemas)
     else:
         imprimir_texto(resultados, args.so_problemas)
 
     resumo = _resumo(resultados)
+    if any(r.nome_divergente for r in resultados):
+        return 3
     if resumo["com_problema"]:
         return 1
     return 2 if resumo["nao_verificados"] else 0

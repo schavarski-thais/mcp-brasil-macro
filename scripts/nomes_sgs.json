@@ -1,0 +1,1290 @@
+{
+ "ativos_reserva_bp": {
+  "sgs": 23043,
+  "nome": "Ativos de reserva - mensal"
+ },
+ "balanca_comercial": {
+  "sgs": 22707,
+  "nome": "Balança comercial - Balanço de Pagamentos - mensal - saldo"
+ },
+ "base_monetaria": {
+  "sgs": 1788,
+  "nome": "BM - Base monetária restrita (saldo em final de período)"
+ },
+ "base_monetaria_ampliada": {
+  "sgs": 1833,
+  "nome": "Base Monetária Ampliada (saldo em final de período)"
+ },
+ "base_monetaria_diaria": {
+  "sgs": 1782,
+  "nome": "BM - Base monetária restrita (saldo diário)"
+ },
+ "base_monetaria_sazonal": {
+  "sgs": 27840,
+  "nome": "BM - Base monetária restrita (saldo em final de período) - sazonalmente ajustado"
+ },
+ "cambio_dolar": {
+  "sgs": 1,
+  "nome": "Taxa de câmbio - Livre - Dólar americano (venda) - diário"
+ },
+ "cambio_dolar_australiano": {
+  "sgs": 21633,
+  "nome": "Taxa de câmbio - Livre - Dólar Australiano (venda)"
+ },
+ "cambio_dolar_canadense": {
+  "sgs": 21635,
+  "nome": "Taxa de câmbio - Livre - Dólar Canadense (venda)"
+ },
+ "cambio_dolar_compra": {
+  "sgs": 10813,
+  "nome": "Taxa de câmbio - Livre - Dólar americano (compra)"
+ },
+ "cambio_dolar_fim_mes": {
+  "sgs": 3696,
+  "nome": "Taxa de câmbio - Livre - Dólar americano (venda) - Fim de período - mensal"
+ },
+ "cambio_dolar_media_mes": {
+  "sgs": 3698,
+  "nome": "Taxa de câmbio - Livre - Dólar americano (venda) - Média de período - mensal"
+ },
+ "cambio_euro": {
+  "sgs": 21619,
+  "nome": "Taxa de câmbio - Livre - Euro (venda)"
+ },
+ "cambio_franco_suico": {
+  "sgs": 21625,
+  "nome": "Taxa de câmbio - Livre - Franco Suíço (venda)"
+ },
+ "cambio_iene": {
+  "sgs": 21621,
+  "nome": "Taxa de câmbio - Livre - Iene (venda)"
+ },
+ "cambio_libra": {
+  "sgs": 21623,
+  "nome": "Taxa de câmbio - Livre - Libra Esterlina (venda)"
+ },
+ "cambio_real_dolar": {
+  "sgs": 11753,
+  "nome": "Índice da taxa de câmbio real (IPCA) - Jun/1994=100 - Dólar americano"
+ },
+ "cambio_real_efetivo": {
+  "sgs": 11752,
+  "nome": "Índice da taxa de câmbio real efetiva (IPCA) - Jun/1994=100"
+ },
+ "cambio_real_efetivo_inpc": {
+  "sgs": 11767,
+  "nome": "Índice da taxa de câmbio efetiva real (INPC) - Jun/1994=100 - mensal"
+ },
+ "cdi": {
+  "sgs": 4389,
+  "nome": "Taxa de juros - CDI anualizada base 252"
+ },
+ "cdi_acumulado_mes_anualizado": {
+  "sgs": 4392,
+  "nome": "Taxa de juros - CDI acumulada no mês anualizada base 252"
+ },
+ "cdi_diaria": {
+  "sgs": 12,
+  "nome": "Taxa de juros - CDI"
+ },
+ "cdi_mes": {
+  "sgs": 4391,
+  "nome": "Taxa de juros - CDI acumulada no mês"
+ },
+ "comprometimento_renda_amortizacao_familias": {
+  "sgs": 29036,
+  "nome": "Comprometimento de renda das famílias com amortização da dívida com o Sistema Financeiro Nacional - Com ajuste sazonal (RNDBF)"
+ },
+ "comprometimento_renda_familias": {
+  "sgs": 29034,
+  "nome": "Comprometimento de renda das famílias com o serviço da dívida com o Sistema Financeiro Nacional - Com ajuste sazonal (RNDBF)"
+ },
+ "comprometimento_renda_juros_familias": {
+  "sgs": 29033,
+  "nome": "Comprometimento de renda das famílias com juros da dívida com o Sistema Financeiro Nacional - Com ajuste sazonal (RNDBF)"
+ },
+ "comprometimento_renda_servico_ex_habitacional": {
+  "sgs": 29035,
+  "nome": "Comprometimento de renda das famílias com o serviço da dívida com o Sistema Financeiro Nacional exceto crédito habitacional - Com ajuste sazonal (RNDBF)"
+ },
+ "compulsorios_a_prazo": {
+  "sgs": 1850,
+  "nome": "Recolhimentos obrigatórios de instituições financeiras - Depósitos a prazo em espécie (remunerados)"
+ },
+ "compulsorios_a_vista": {
+  "sgs": 1849,
+  "nome": "Recolhimentos obrigatórios de instituições financeiras - Recursos à vista em espécie (não remunerados)"
+ },
+ "compulsorios_especie": {
+  "sgs": 1828,
+  "nome": "Base monetária ampliada - Depósitos compulsórios em espécie (saldo em final de período)"
+ },
+ "compulsorios_juros_base_ampliada": {
+  "sgs": 7539,
+  "nome": "Fatores condicionantes da base monetária ampliada - Juros sobre depósitos compulsórios (saldo em final de período)"
+ },
+ "compulsorios_outros": {
+  "sgs": 17625,
+  "nome": "Outros recolhimentos - Total"
+ },
+ "compulsorios_poupanca": {
+  "sgs": 1848,
+  "nome": "Recolhimentos obrigatórios de instituições financeiras - Depósitos de poupança em espécie (remunerados)"
+ },
+ "compulsorios_total": {
+  "sgs": 17633,
+  "nome": "Recolhimentos obrigatórios de instituições financeiras - Saldo total"
+ },
+ "confianca_consumidor": {
+  "sgs": 4393,
+  "nome": "Índice de Confiança do Consumidor"
+ },
+ "conta_capital_bp": {
+  "sgs": 22851,
+  "nome": "Conta capital - mensal - saldo"
+ },
+ "conta_financeira_bp": {
+  "sgs": 22863,
+  "nome": "Conta financeira - mensal - líquido"
+ },
+ "credito_ampliado_empresas": {
+  "sgs": 28846,
+  "nome": "Saldo de crédito ampliado concedido a empresas - Total"
+ },
+ "credito_ampliado_empresas_familias": {
+  "sgs": 28203,
+  "nome": "Saldo de crédito ampliado concedido a empresas e famílias - Total"
+ },
+ "credito_ampliado_empresas_familias_pib": {
+  "sgs": 28217,
+  "nome": "Saldo de crédito ampliado concedido a empresas e famílias em relação ao PIB"
+ },
+ "credito_ampliado_empresas_pib": {
+  "sgs": 28867,
+  "nome": "Saldo de crédito ampliado concedido a empresas em relação ao PIB"
+ },
+ "credito_ampliado_familias": {
+  "sgs": 28858,
+  "nome": "Saldo de crédito ampliado concedido a famílias - Total"
+ },
+ "credito_ampliado_familias_pib": {
+  "sgs": 28868,
+  "nome": "Saldo de crédito ampliado concedido a famílias em relação ao PIB"
+ },
+ "credito_ampliado_governo": {
+  "sgs": 28196,
+  "nome": "Saldo de crédito ampliado concedido ao governo geral - Total"
+ },
+ "credito_ampliado_pib": {
+  "sgs": 28215,
+  "nome": "Saldo de crédito ampliado total em relação ao PIB"
+ },
+ "credito_ampliado_total": {
+  "sgs": 28183,
+  "nome": "Saldo de crédito ampliado ao setor não financeiro - Total"
+ },
+ "credito_atraso_15_90_pf": {
+  "sgs": 21005,
+  "nome": "Percentual da carteira de crédito com atraso entre 15 e 90 dias - Pessoas físicas - Total"
+ },
+ "credito_atraso_15_90_pj": {
+  "sgs": 21004,
+  "nome": "Percentual da carteira de crédito com atraso entre 15 e 90 dias - Pessoas jurídicas - Total"
+ },
+ "credito_atraso_15_90_total": {
+  "sgs": 21003,
+  "nome": "Percentual da carteira de crédito com atraso entre 15 e 90 dias - Total"
+ },
+ "credito_concessoes": {
+  "sgs": 20631,
+  "nome": "Concessões de crédito - Total"
+ },
+ "credito_concessoes_cheque_especial_pf": {
+  "sgs": 20665,
+  "nome": "Concessões de crédito com recursos livres - Pessoas físicas - Cheque especial"
+ },
+ "credito_concessoes_direcionados": {
+  "sgs": 20685,
+  "nome": "Concessões de crédito com recursos direcionados - Total"
+ },
+ "credito_concessoes_livres": {
+  "sgs": 20634,
+  "nome": "Concessões de crédito com recursos livres - Total"
+ },
+ "credito_concessoes_pf": {
+  "sgs": 20633,
+  "nome": "Concessões de crédito - Pessoas físicas - Total"
+ },
+ "credito_concessoes_pj": {
+  "sgs": 20632,
+  "nome": "Concessões de crédito - Pessoas jurídicas - Total"
+ },
+ "credito_inadimplencia": {
+  "sgs": 21082,
+  "nome": "Inadimplência da carteira de crédito - Total"
+ },
+ "credito_inadimplencia_direcionados": {
+  "sgs": 21132,
+  "nome": "Inadimplência da carteira de crédito com recursos direcionados - Total"
+ },
+ "credito_inadimplencia_livres": {
+  "sgs": 21085,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Total"
+ },
+ "credito_inadimplencia_pf": {
+  "sgs": 21084,
+  "nome": "Inadimplência da carteira de crédito - Pessoas físicas - Total"
+ },
+ "credito_inadimplencia_pf_cartao_parcelado": {
+  "sgs": 21128,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Cartão de crédito parcelado"
+ },
+ "credito_inadimplencia_pf_cartao_rotativo": {
+  "sgs": 21127,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Cartão de crédito rotativo"
+ },
+ "credito_inadimplencia_pf_cartao_total": {
+  "sgs": 21129,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Cartão de crédito total"
+ },
+ "credito_inadimplencia_pf_cheque_especial": {
+  "sgs": 21113,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Cheque especial"
+ },
+ "credito_inadimplencia_pf_consignado": {
+  "sgs": 21119,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado total"
+ },
+ "credito_inadimplencia_pf_consignado_inss": {
+  "sgs": 21118,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado para aposentados e pensionistas do INSS"
+ },
+ "credito_inadimplencia_pf_imobiliario": {
+  "sgs": 21151,
+  "nome": "Inadimplência da carteira de crédito com recursos direcionados - Pessoas físicas - Financiamento imobiliário total"
+ },
+ "credito_inadimplencia_pf_pessoal_nao_consignado": {
+  "sgs": 21114,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal não consignado total"
+ },
+ "credito_inadimplencia_pf_rural": {
+  "sgs": 21148,
+  "nome": "Inadimplência da carteira de crédito com recursos direcionados - Pessoas físicas - Crédito rural total"
+ },
+ "credito_inadimplencia_pf_veiculos": {
+  "sgs": 21121,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas físicas - Aquisição de veículos"
+ },
+ "credito_inadimplencia_pj": {
+  "sgs": 21083,
+  "nome": "Inadimplência da carteira de crédito - Pessoas jurídicas - Total"
+ },
+ "credito_inadimplencia_pj_bndes": {
+  "sgs": 21143,
+  "nome": "Inadimplência da carteira de crédito com recursos direcionados - Pessoas jurídicas - Financiamento com recursos do BNDES total"
+ },
+ "credito_inadimplencia_pj_capital_giro": {
+  "sgs": 21093,
+  "nome": "Inadimplência da carteira de crédito com recursos livres - Pessoas jurídicas - Capital de giro total"
+ },
+ "credito_inadimplencia_pj_rural": {
+  "sgs": 21136,
+  "nome": "Inadimplência da carteira de crédito com recursos direcionados - Pessoas jurídicas - Crédito rural total"
+ },
+ "credito_juros_direcionados": {
+  "sgs": 20756,
+  "nome": "Taxa média de juros das operações de crédito com recursos direcionados - Total"
+ },
+ "credito_juros_financiamento_imobiliario_pf": {
+  "sgs": 20772,
+  "nome": "Taxa média de juros das operações de crédito com recursos direcionados - Pessoas físicas - Financiamento imobiliário com taxas de mercado"
+ },
+ "credito_juros_livres": {
+  "sgs": 20717,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Total"
+ },
+ "credito_juros_pf": {
+  "sgs": 20716,
+  "nome": "Taxa média de juros das operações de crédito - Pessoas físicas - Total"
+ },
+ "credito_juros_pf_cartao_rotativo": {
+  "sgs": 22022,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Cartão de crédito rotativo"
+ },
+ "credito_juros_pf_cartao_total": {
+  "sgs": 22024,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Cartão de crédito total"
+ },
+ "credito_juros_pf_cheque_especial": {
+  "sgs": 20741,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Cheque especial"
+ },
+ "credito_juros_pf_consignado": {
+  "sgs": 20747,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado total"
+ },
+ "credito_juros_pf_consignado_inss": {
+  "sgs": 20746,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado para aposentados e pensionistas do INSS"
+ },
+ "credito_juros_pf_imobiliario": {
+  "sgs": 20774,
+  "nome": "Taxa média de juros das operações de crédito com recursos direcionados - Pessoas físicas - Financiamento imobiliário total"
+ },
+ "credito_juros_pf_livres": {
+  "sgs": 20740,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Total"
+ },
+ "credito_juros_pf_pessoal_nao_consignado": {
+  "sgs": 20742,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Crédito pessoal não consignado total"
+ },
+ "credito_juros_pf_veiculos": {
+  "sgs": 20749,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas físicas - Aquisição de veículos"
+ },
+ "credito_juros_pj": {
+  "sgs": 20715,
+  "nome": "Taxa média de juros das operações de crédito - Pessoas jurídicas - Total"
+ },
+ "credito_juros_pj_capital_giro": {
+  "sgs": 20725,
+  "nome": "Taxa média de juros das operações de crédito com recursos livres - Pessoas jurídicas - Capital de giro total"
+ },
+ "credito_pib": {
+  "sgs": 20622,
+  "nome": "Saldo da carteira de crédito em relação ao PIB"
+ },
+ "credito_pib_direcionados": {
+  "sgs": 20628,
+  "nome": "Saldo da carteira de crédito com recursos direcionados em relação ao PIB"
+ },
+ "credito_pib_livres": {
+  "sgs": 20625,
+  "nome": "Saldo da carteira de crédito com recursos livres em relação ao PIB"
+ },
+ "credito_pib_pf": {
+  "sgs": 20624,
+  "nome": "Saldo da carteira de crédito a pessoas físicas em relação ao PIB"
+ },
+ "credito_pib_pj": {
+  "sgs": 20623,
+  "nome": "Saldo da carteira de crédito a pessoas jurídicas em relação ao PIB"
+ },
+ "credito_prazo_carteira_pf": {
+  "sgs": 20926,
+  "nome": "Prazo médio da carteira de crédito - Pessoas físicas - Total"
+ },
+ "credito_prazo_carteira_pj": {
+  "sgs": 20925,
+  "nome": "Prazo médio da carteira de crédito - Pessoas jurídicas - Total"
+ },
+ "credito_prazo_carteira_total": {
+  "sgs": 20924,
+  "nome": "Prazo médio da carteira de crédito - Total"
+ },
+ "credito_prazo_concessoes_pf": {
+  "sgs": 20854,
+  "nome": "Prazo médio das concessões de crédito - Pessoas físicas - Total"
+ },
+ "credito_prazo_concessoes_pj": {
+  "sgs": 20853,
+  "nome": "Prazo médio das concessões de crédito - Pessoas jurídicas - Total"
+ },
+ "credito_prazo_concessoes_total": {
+  "sgs": 20852,
+  "nome": "Prazo médio das concessões de crédito - Total"
+ },
+ "credito_saldo_direcionados": {
+  "sgs": 20593,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Total"
+ },
+ "credito_saldo_direcionados_pf": {
+  "sgs": 20606,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Pessoas físicas - Total"
+ },
+ "credito_saldo_direcionados_pj": {
+  "sgs": 20594,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Pessoas jurídicas - Total"
+ },
+ "credito_saldo_livres": {
+  "sgs": 20542,
+  "nome": "Saldo da carteira de crédito com recursos livres - Total"
+ },
+ "credito_saldo_livres_pf": {
+  "sgs": 20570,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Total"
+ },
+ "credito_saldo_livres_pj": {
+  "sgs": 20543,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas jurídicas - Total"
+ },
+ "credito_saldo_pf": {
+  "sgs": 20541,
+  "nome": "Saldo da carteira de crédito - Pessoas físicas - Total"
+ },
+ "credito_saldo_pf_cartao_parcelado": {
+  "sgs": 20588,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Cartão de crédito parcelado"
+ },
+ "credito_saldo_pf_cartao_rotativo": {
+  "sgs": 20587,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Cartão de crédito rotativo"
+ },
+ "credito_saldo_pf_cartao_total": {
+  "sgs": 20590,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Cartão de crédito total"
+ },
+ "credito_saldo_pf_cheque_especial": {
+  "sgs": 20573,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Cheque especial"
+ },
+ "credito_saldo_pf_consignado": {
+  "sgs": 20579,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado total"
+ },
+ "credito_saldo_pf_consignado_inss": {
+  "sgs": 20578,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado para aposentados e pensionistas do INSS"
+ },
+ "credito_saldo_pf_consignado_privado": {
+  "sgs": 20576,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado para trabalhadores do setor privado"
+ },
+ "credito_saldo_pf_consignado_publico": {
+  "sgs": 20577,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal consignado para trabalhadores do setor público"
+ },
+ "credito_saldo_pf_imobiliario": {
+  "sgs": 20612,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Pessoas físicas - Financiamento imobiliário total"
+ },
+ "credito_saldo_pf_pessoal_nao_consignado": {
+  "sgs": 20574,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Crédito pessoal não consignado total"
+ },
+ "credito_saldo_pf_rural": {
+  "sgs": 20609,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Pessoas físicas - Crédito rural total"
+ },
+ "credito_saldo_pf_veiculos": {
+  "sgs": 20581,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas físicas - Aquisição de veículos"
+ },
+ "credito_saldo_pj": {
+  "sgs": 20540,
+  "nome": "Saldo da carteira de crédito - Pessoas jurídicas - Total"
+ },
+ "credito_saldo_pj_bndes": {
+  "sgs": 20604,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Pessoas jurídicas - Financiamento com recursos do BNDES total"
+ },
+ "credito_saldo_pj_capital_giro": {
+  "sgs": 20550,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas jurídicas - Capital de giro total"
+ },
+ "credito_saldo_pj_duplicatas": {
+  "sgs": 20544,
+  "nome": "Saldo da carteira de crédito com recursos livres - Pessoas jurídicas - Desconto de duplicatas e recebíveis"
+ },
+ "credito_saldo_pj_imobiliario": {
+  "sgs": 20600,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Pessoas jurídicas - Financiamento imobiliário total"
+ },
+ "credito_saldo_pj_rural": {
+  "sgs": 20597,
+  "nome": "Saldo da carteira de crédito com recursos direcionados - Pessoas jurídicas - Crédito rural total"
+ },
+ "credito_saldo_total": {
+  "sgs": 20539,
+  "nome": "Saldo da carteira de crédito - Total"
+ },
+ "credito_spread": {
+  "sgs": 20783,
+  "nome": "Spread médio das operações de crédito - Total"
+ },
+ "credito_spread_direcionados": {
+  "sgs": 20825,
+  "nome": "Spread médio das operações de crédito com recursos direcionados - Total"
+ },
+ "credito_spread_livres": {
+  "sgs": 20786,
+  "nome": "Spread médio das operações de crédito com recursos livres - Total"
+ },
+ "credito_spread_pf": {
+  "sgs": 20785,
+  "nome": "Spread médio das operações de crédito - Pessoas físicas - Total"
+ },
+ "credito_spread_pj": {
+  "sgs": 20784,
+  "nome": "Spread médio das operações de crédito - Pessoas jurídicas - Total"
+ },
+ "credito_taxa_juros": {
+  "sgs": 20714,
+  "nome": "Taxa média de juros das operações de crédito - Total"
+ },
+ "dbgg": {
+  "sgs": 13761,
+  "nome": "Dívida bruta do governo geral - Saldos em R$ milhões - Metodologia utilizada a partir de 2008"
+ },
+ "dbgg_pib": {
+  "sgs": 13762,
+  "nome": "Dívida bruta do governo geral (% PIB) - Metodologia utilizada a partir de 2008"
+ },
+ "dbgg_pib_metodologia_antiga": {
+  "sgs": 4537,
+  "nome": "Dívida bruta do governo geral (% PIB) - Metodologia utilizada até 2007"
+ },
+ "divida_externa_bruta": {
+  "sgs": 3684,
+  "nome": "Dívida Externa Bruta"
+ },
+ "divida_externa_liquida": {
+  "sgs": 3685,
+  "nome": "Dívida Externa Líquida"
+ },
+ "divida_mobiliaria_mercado": {
+  "sgs": 4154,
+  "nome": "Dívida mobiliária (Saldos) - Títulos do Tesouro Nacional-posição em carteira - Total em mercado"
+ },
+ "dlgg": {
+  "sgs": 4501,
+  "nome": "Divida líquida do governo geral - Saldos em R$ milhões"
+ },
+ "dlgg_pib": {
+  "sgs": 4536,
+  "nome": "Dívida líquida do governo geral (% PIB)"
+ },
+ "dlsp": {
+  "sgs": 4478,
+  "nome": "Dívida Líquida do Setor Público - Saldos em R$ milhões - Total - Setor público consolidado"
+ },
+ "dlsp_estatais": {
+  "sgs": 4474,
+  "nome": "Dívida Líquida do Setor Público - Saldos em R$ milhões - Total - Empresas estatais"
+ },
+ "dlsp_estatais_pib": {
+  "sgs": 4509,
+  "nome": "Dívida Líquida do Setor Público (% PIB) - Total - Empresas estatais"
+ },
+ "dlsp_externa_pib": {
+  "sgs": 4535,
+  "nome": "Dívida Líquida do Setor Público (% PIB) - Externa - Setor público consolidado"
+ },
+ "dlsp_governo_central": {
+  "sgs": 4468,
+  "nome": "Dívida Líquida do Setor Público - Saldos em R$ milhões - Total - Governo Federal e Banco Central"
+ },
+ "dlsp_governo_federal_bc_pib": {
+  "sgs": 4503,
+  "nome": "Dívida Líquida do Setor Público (% PIB) - Total - Governo Federal e Banco Central"
+ },
+ "dlsp_interna_pib": {
+  "sgs": 4524,
+  "nome": "Dívida Líquida do Setor Público (% PIB) - Interna - Setor público consolidado"
+ },
+ "dlsp_pib": {
+  "sgs": 4513,
+  "nome": "Dívida Líquida do Setor Público (% PIB) - Total - Setor público consolidado"
+ },
+ "dlsp_regionais": {
+  "sgs": 4471,
+  "nome": "Dívida Líquida do Setor Público - Saldos em R$ milhões - Total - Governos estaduais e municipais"
+ },
+ "dlsp_regionais_pib": {
+  "sgs": 4506,
+  "nome": "Dívida Líquida do Setor Público (% PIB) - Total - Governos estaduais e municipais"
+ },
+ "emprego_formal_estoque": {
+  "sgs": 28763,
+  "nome": "Estoque de empregos formais - Total"
+ },
+ "emprego_formal_industria_transformacao": {
+  "sgs": 28787,
+  "nome": "Estoque de empregos formais – Indústrias de transformação – Dados dessazonalizados"
+ },
+ "endividamento_familias": {
+  "sgs": 29037,
+  "nome": "Endividamento das famílias com o Sistema Financeiro Nacional em relação à renda acumulada dos últimos doze meses (RNDBF)"
+ },
+ "endividamento_familias_ex_habitacional": {
+  "sgs": 29038,
+  "nome": "Endividamento das famílias com o Sistema Financeiro Nacional exceto crédito habitacional em relação à renda acumulada dos últimos 12 meses (RNDBF)"
+ },
+ "exportacoes_bens_bp": {
+  "sgs": 22708,
+  "nome": "Exportação de bens - Balanço de Pagamentos - mensal"
+ },
+ "fatores_bm_depositos_instituicoes": {
+  "sgs": 1815,
+  "nome": "Fatores condicionantes da base monetária - Depósitos de instituições financeiras (saldo em final de período)"
+ },
+ "fatores_bm_outras_operacoes": {
+  "sgs": 1818,
+  "nome": "Fatores condicionantes da base monetária - Autoridade Monetária - Outras operações (saldo em final de período)"
+ },
+ "fatores_bm_setor_externo": {
+  "sgs": 1811,
+  "nome": "Fatores condicionantes da base monetária - Operações com o setor externo (saldo em final de período)"
+ },
+ "fatores_bm_tesouro_conta_unica": {
+  "sgs": 1810,
+  "nome": "Fatores condicionantes da base monetária - Tesouro Nacional - Conta única (saldo em final de período)"
+ },
+ "fatores_bm_titulos_publicos": {
+  "sgs": 1809,
+  "nome": "Fatores condicionantes da base monetária - Operações com títulos públicos federais - Total (saldo em final de período)"
+ },
+ "haveres_nao_residentes": {
+  "sgs": 27816,
+  "nome": "Haveres de não residentes (saldo em final de período)"
+ },
+ "ibcbr": {
+  "sgs": 24363,
+  "nome": "Índice de Atividade Econômica do Banco Central - IBC-Br"
+ },
+ "ibcbr_agropecuaria_sa": {
+  "sgs": 29602,
+  "nome": "Índice de Atividade Econômica do Banco Central (IBC-Br) Agropecuária - com ajuste sazonal"
+ },
+ "ibcbr_agropecuaria_sem_ajuste": {
+  "sgs": 29601,
+  "nome": "Índice de Atividade Econômica do Banco Central (IBC-Br) Agropecuária"
+ },
+ "ibcbr_industria_sa": {
+  "sgs": 29604,
+  "nome": "Índice de Atividade Econômica do Banco Central (IBC-Br) Indústria - com ajuste sazonal"
+ },
+ "ibcbr_industria_sem_ajuste": {
+  "sgs": 29603,
+  "nome": "Índice de Atividade Econômica do Banco Central (IBC-Br) Indústria"
+ },
+ "ibcbr_sa": {
+  "sgs": 24364,
+  "nome": "Índice de Atividade Econômica do Banco Central (IBC-Br) - com ajuste sazonal"
+ },
+ "ibcbr_servicos_sa": {
+  "sgs": 29606,
+  "nome": "Índice de Atividade Econômica do Banco Central (IBC-Br) Serviços - com ajuste sazonal"
+ },
+ "ibcbr_servicos_sem_ajuste": {
+  "sgs": 29605,
+  "nome": "Índice de Atividade Econômica do Banco Central (IBC-Br) Serviços"
+ },
+ "icc_direcionados": {
+  "sgs": 25357,
+  "nome": "Indicador de Custo do Crédito - ICC - Recursos direcionados - Total"
+ },
+ "icc_livres": {
+  "sgs": 25354,
+  "nome": "Indicador de Custo do Crédito - ICC - Recursos livres - Total"
+ },
+ "icc_pf": {
+  "sgs": 25353,
+  "nome": "Indicador de Custo do Crédito - ICC - Pessoas físicas - Total"
+ },
+ "icc_pj": {
+  "sgs": 25352,
+  "nome": "Indicador de Custo do Crédito - ICC - Pessoas jurídicas - Total"
+ },
+ "icc_spread_total": {
+  "sgs": 27443,
+  "nome": "Spread do ICC - Total"
+ },
+ "icc_total": {
+  "sgs": 25351,
+  "nome": "Indicador de Custo do Crédito - ICC - Total"
+ },
+ "idp": {
+  "sgs": 22885,
+  "nome": "Investimentos diretos no país - IDP - mensal - líquido"
+ },
+ "idp_12m": {
+  "sgs": 24422,
+  "nome": "Investimento Direto no País acumulado em 12 meses - mensal"
+ },
+ "idp_12m_pib": {
+  "sgs": 23080,
+  "nome": "Investimento Direto no País acumulado em 12 meses em relação ao PIB - mensal"
+ },
+ "idp_intercompanhia": {
+  "sgs": 22893,
+  "nome": "Investimentos diretos no país - Operações intercompanhia - passivos - mensal - líquido"
+ },
+ "idp_participacao_capital": {
+  "sgs": 22888,
+  "nome": "Investimentos diretos no país - Participação no capital - total - passivos - mensal - líquido"
+ },
+ "idp_reinvestimento_lucros": {
+  "sgs": 22892,
+  "nome": "Investimentos diretos no país - Participação no capital - Reinvestimento de lucros no Brasil - ingressos - mensal - líquido"
+ },
+ "igp10_mensal": {
+  "sgs": 7447,
+  "nome": "Índice Geral de Preços-10 (IGP-10)"
+ },
+ "igpdi": {
+  "sgs": 190,
+  "nome": "Índice geral de preços-disponibilidade interna (IGP-DI)"
+ },
+ "igpm": {
+  "sgs": 189,
+  "nome": "Índice geral de preços do mercado (IGP-M)"
+ },
+ "importacoes_bens_bp": {
+  "sgs": 22709,
+  "nome": "Importação de bens - Balanço de Pagamentos - mensal"
+ },
+ "inpc": {
+  "sgs": 188,
+  "nome": "Índice nacional de preços ao consumidor (INPC)"
+ },
+ "intervencoes_bcb_a_termo": {
+  "sgs": 24425,
+  "nome": "Intervenções líquidas do Banco Central – a termo – contratos liquidados – diária"
+ },
+ "intervencoes_bcb_linhas": {
+  "sgs": 24427,
+  "nome": "Intervenções líquidas do Banco Central – empréstimos em moeda estrangeira e operações compromissadas em moeda estrangeira – contratos liquidados – diária"
+ },
+ "investimento_carteira_acoes": {
+  "sgs": 22927,
+  "nome": "Investimentos em carteira - ações - passivos - mensal - líquido"
+ },
+ "investimento_carteira_ativos": {
+  "sgs": 22906,
+  "nome": "Investimentos em carteira - ativos - mensal - líquido"
+ },
+ "investimento_carteira_passivos": {
+  "sgs": 22924,
+  "nome": "Investimentos em carteira - passivos - mensal - líquido"
+ },
+ "investimento_carteira_titulos_exterior": {
+  "sgs": 22945,
+  "nome": "Investimentos em carteira - Títulos de dívida - passivos - negociados no mercado externo - mensal - líquido"
+ },
+ "investimento_carteira_titulos_pais": {
+  "sgs": 22942,
+  "nome": "Investimentos em carteira - Títulos de dívida - passivos - negociados no mercado doméstico - mensal - líquido"
+ },
+ "investimento_direto_exterior": {
+  "sgs": 22865,
+  "nome": "Investimentos diretos no exterior - IDE - mensal - líquido"
+ },
+ "ipa_di_mensal": {
+  "sgs": 225,
+  "nome": "Índice de Preços ao Produtor Amplo - Disponibilidade Interna"
+ },
+ "ipa_di_produtos_agricolas": {
+  "sgs": 7460,
+  "nome": "Índice de Preços ao Produtor Amplo por Origem - Disponibilidade Interna - Produtos agrícolas"
+ },
+ "ipa_di_produtos_industriais": {
+  "sgs": 7459,
+  "nome": "Índice de Preços ao Produtor Amplo por Origem - Disponibilidade Interna - Produtos industriais"
+ },
+ "ipa_m_mensal": {
+  "sgs": 7450,
+  "nome": "Índice de Preços por Atacado-Mercado (IPA-M)"
+ },
+ "ipc_di_mensal": {
+  "sgs": 191,
+  "nome": "Índice de preços ao consumidor-Brasil (IPC-Br)"
+ },
+ "ipc_fipe_mensal": {
+  "sgs": 193,
+  "nome": "Índice de preços ao consumidor-São Paulo (IPC-Fipe)"
+ },
+ "ipca": {
+  "sgs": 433,
+  "nome": "Índice nacional de preços ao consumidor-amplo (IPCA)"
+ },
+ "ipca15": {
+  "sgs": 7478,
+  "nome": "Índice de Preços ao Consumidor-Amplo (IPCA) - 15"
+ },
+ "ipca_12m": {
+  "sgs": 13522,
+  "nome": "Índice nacional de preços ao consumidor - amplo (IPCA) - em 12 meses"
+ },
+ "ipca_bens_duraveis": {
+  "sgs": 10843,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Duráveis"
+ },
+ "ipca_bens_nao_duraveis": {
+  "sgs": 10841,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Bens não duráveis"
+ },
+ "ipca_bens_semiduraveis": {
+  "sgs": 10842,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Bens semiduráveis"
+ },
+ "ipca_comercializaveis": {
+  "sgs": 4447,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Comercializáveis"
+ },
+ "ipca_difusao": {
+  "sgs": 21379,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Índice de difusão"
+ },
+ "ipca_e_mensal": {
+  "sgs": 10764,
+  "nome": "Índice de Preços ao Consumidor-Amplo - Especial (IPCA-E)"
+ },
+ "ipca_livres": {
+  "sgs": 11428,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Itens livres"
+ },
+ "ipca_monitorados": {
+  "sgs": 4449,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Administrados"
+ },
+ "ipca_nao_comercializaveis": {
+  "sgs": 4448,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Não comercializáveis"
+ },
+ "ipca_nucleo_dp": {
+  "sgs": 16122,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo de dupla ponderação"
+ },
+ "ipca_nucleo_ex0": {
+  "sgs": 11427,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo por exclusão - EX0"
+ },
+ "ipca_nucleo_ex1": {
+  "sgs": 16121,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo por exclusão - EX1"
+ },
+ "ipca_nucleo_ex2": {
+  "sgs": 27838,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo por exclusão - EX2"
+ },
+ "ipca_nucleo_ex3": {
+  "sgs": 27839,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo por exclusão - EX3"
+ },
+ "ipca_nucleo_exfe": {
+  "sgs": 28751,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo Ex-alimentação e energia (EX-FE)"
+ },
+ "ipca_nucleo_ma": {
+  "sgs": 11426,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo médias aparadas sem suavização"
+ },
+ "ipca_nucleo_ms": {
+  "sgs": 4466,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo médias aparadas com suavização"
+ },
+ "ipca_nucleo_p55": {
+  "sgs": 28750,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Núcleo Percentil 55"
+ },
+ "ipca_servicos": {
+  "sgs": 10844,
+  "nome": "Índice Nacional de Preços ao Consumidor Amplo (IPCA) - Serviços"
+ },
+ "juros_nominais_12m": {
+  "sgs": 5045,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Juros nominais - Total - Setor público consolidado"
+ },
+ "juros_nominais_12m_pib": {
+  "sgs": 5760,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Juros nominais - Total - Setor público consolidado"
+ },
+ "juros_nominais_ano": {
+  "sgs": 4759,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado no ano - Juros nominais - Total - Setor público consolidado"
+ },
+ "juros_nominais_estatais_12m": {
+  "sgs": 5041,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Juros nominais - Total - Empresas estatais"
+ },
+ "juros_nominais_estatais_12m_pib": {
+  "sgs": 5756,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Juros nominais - Total - Empresas estatais"
+ },
+ "juros_nominais_estatais_mensal": {
+  "sgs": 4612,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Juros nominais - Total - Empresas estatais"
+ },
+ "juros_nominais_governo_central_12m": {
+  "sgs": 5035,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Juros nominais - Total - Governo Federal e Banco Central"
+ },
+ "juros_nominais_governo_central_12m_pib": {
+  "sgs": 5750,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Juros nominais - Total - Governo Federal e Banco Central"
+ },
+ "juros_nominais_governo_central_mensal": {
+  "sgs": 4606,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Juros nominais - Total - Governo Federal e Banco Central"
+ },
+ "juros_nominais_mensal": {
+  "sgs": 4616,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Juros nominais - Total - Setor público consolidado"
+ },
+ "juros_nominais_regionais_12m": {
+  "sgs": 5038,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Juros nominais - Total - Governos estaduais e municipais"
+ },
+ "juros_nominais_regionais_12m_pib": {
+  "sgs": 5753,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Juros nominais - Total - Governos estaduais e municipais"
+ },
+ "juros_nominais_regionais_mensal": {
+  "sgs": 4609,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Juros nominais - Total - Governos estaduais e municipais"
+ },
+ "juros_titulos_publicos_base_ampliada": {
+  "sgs": 7538,
+  "nome": "Fatores condicionantes da base monetária ampliada - Juros sobre títulos públicos federais (saldo em final de período)"
+ },
+ "m1": {
+  "sgs": 27791,
+  "nome": "Meios de pagamento - M1 (saldo em final de período) - Novo"
+ },
+ "m1_depositos_a_vista": {
+  "sgs": 27790,
+  "nome": "Meios de pagamento - Depósitos à vista (saldo em final de período) - Novo"
+ },
+ "m1_sazonal": {
+  "sgs": 27841,
+  "nome": "Meios de pagamento - M1 (saldo em final de período) - Novo - sazonalmente ajustado"
+ },
+ "m2": {
+  "sgs": 27810,
+  "nome": "Meios de pagamento amplos - M2 (saldo em final de período) - Novo"
+ },
+ "m2_depositos_a_prazo": {
+  "sgs": 27805,
+  "nome": "Meios de pagamento amplos - Depósitos a prazo (saldo em final de período) - Novo"
+ },
+ "m2_letras_credito": {
+  "sgs": 27807,
+  "nome": "Meios de pagamento amplos - Letras de crédito (saldo em final de período) - Novo"
+ },
+ "m2_letras_financeiras": {
+  "sgs": 27806,
+  "nome": "Meios de pagamento amplos - Letras financeiras (saldo em final de período) - Novo"
+ },
+ "m2_sazonal": {
+  "sgs": 27842,
+  "nome": "Meios de pagamento amplos - M2 (saldo em final de período) - Novo - sazonalmente ajustado"
+ },
+ "m2_titulos_privados": {
+  "sgs": 27809,
+  "nome": "Meios de pagamento amplos - Títulos privados em poder do público (saldo em final de período) - Novo"
+ },
+ "m3": {
+  "sgs": 27813,
+  "nome": "Meios de pagamento amplos - M3 (saldo em final de período) - Novo"
+ },
+ "m3_compromissadas_privadas": {
+  "sgs": 27812,
+  "nome": "Meios de pagamento amplos - Operações compromissadas com títulos privados (saldo em final de período) - Novo"
+ },
+ "m3_quotas_fundos_monetarios": {
+  "sgs": 27811,
+  "nome": "Meios de pagamento amplos - Quotas de fundos monetários (saldo em final de período) - Novo"
+ },
+ "m4": {
+  "sgs": 27815,
+  "nome": "Meios de pagamento amplos - M4 (saldo em final de periodo) - Novo"
+ },
+ "m4_compromissadas_selic": {
+  "sgs": 1839,
+  "nome": "Meios de pagamento amplos - Operações compromissadas/Selic (saldo em final de período)"
+ },
+ "m4_titulos_federais_publico": {
+  "sgs": 27814,
+  "nome": "Meios de pagamento amplos - Títulos federais em poder do público/Selic (saldo em final de período) - Novo"
+ },
+ "meta_inflacao": {
+  "sgs": 13521,
+  "nome": "Meta para a inflação"
+ },
+ "multiplicador_monetario": {
+  "sgs": 7534,
+  "nome": "Multiplicador monetário - K"
+ },
+ "papel_moeda_circulacao": {
+  "sgs": 1786,
+  "nome": "BM - Papel moeda em circulação (saldo em final de período)"
+ },
+ "papel_moeda_circulacao_diaria": {
+  "sgs": 1780,
+  "nome": "BM - Papel moeda em circulação (saldo diário)"
+ },
+ "pib_12m": {
+  "sgs": 4382,
+  "nome": "PIB acumulado dos últimos 12 meses - Valores correntes (R$ milhões)"
+ },
+ "pib_acumulado_ano_usd": {
+  "sgs": 4386,
+  "nome": "PIB acumulado no ano - Em US$ milhões"
+ },
+ "pib_anual_usd": {
+  "sgs": 7324,
+  "nome": "Produto interno bruto em US$ milhões correntes"
+ },
+ "pib_mensal": {
+  "sgs": 4380,
+  "nome": "PIB mensal - Valores correntes (R$ milhões)"
+ },
+ "pib_mensal_usd": {
+  "sgs": 4385,
+  "nome": "PIB mensal - Em US$ milhões"
+ },
+ "pib_trimestral_bcb": {
+  "sgs": 22099,
+  "nome": "PIB trimestral - Dados observados - Produto Interno Bruto a preços de mercado"
+ },
+ "pib_trimestral_sa_bcb": {
+  "sgs": 22109,
+  "nome": "PIB trimestral - Dados dessazonalizados - Produto Interno Bruto a preços de mercado"
+ },
+ "poupanca_rentabilidade": {
+  "sgs": 195,
+  "nome": "Depósitos de poupança a partir de 04.05.2012 - Rentabilidade no período"
+ },
+ "poupanca_rentabilidade_antiga": {
+  "sgs": 25,
+  "nome": "Depósitos de poupança até 03.05.2012 - Rentabilidade no período"
+ },
+ "poupanca_saldo_m4": {
+  "sgs": 1835,
+  "nome": "Meios de pagamento amplos - Depósito de Poupança (saldo em final de período)"
+ },
+ "poupanca_saldo_sbpe_rural": {
+  "sgs": 7836,
+  "nome": "Saldo mensal de depósitos de poupança - SBPE e rural"
+ },
+ "producao_industrial_bcb": {
+  "sgs": 21859,
+  "nome": "Indicadores da produção (2022=100) - Geral"
+ },
+ "renda_disponivel_familias_12m": {
+  "sgs": 29030,
+  "nome": "Renda Nacional Disponível Bruta das Famílias restrita - em valores correntes, acumulada em doze meses"
+ },
+ "renda_primaria_bp": {
+  "sgs": 22800,
+  "nome": "Renda primária - mensal - líquido"
+ },
+ "renda_secundaria_bp": {
+  "sgs": 22838,
+  "nome": "Renda secundária - mensal - líquido"
+ },
+ "reservas_bancarias": {
+  "sgs": 1787,
+  "nome": "BM - Reservas bancárias (saldo em final de período)"
+ },
+ "reservas_bancarias_diaria": {
+  "sgs": 1781,
+  "nome": "BM - Reservas bancárias (saldo diário)"
+ },
+ "reservas_internacionais": {
+  "sgs": 3546,
+  "nome": "Reservas internacionais - Total - mensal"
+ },
+ "reservas_internacionais_diaria": {
+  "sgs": 13621,
+  "nome": "Reservas internacionais - Total - diária"
+ },
+ "reservas_internacionais_liquidez_diaria": {
+  "sgs": 13982,
+  "nome": "Reservas internacionais - Conceito liquidez - Total - Diária"
+ },
+ "resultado_nominal_12m": {
+  "sgs": 5012,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado nominal - Total - Setor público consolidado"
+ },
+ "resultado_nominal_12m_pib": {
+  "sgs": 5727,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado nominal - Total - Setor público consolidado"
+ },
+ "resultado_nominal_ano": {
+  "sgs": 4726,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado no ano - Resultado nominal - Total - Setor público consolidado"
+ },
+ "resultado_nominal_estatais_12m": {
+  "sgs": 5008,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado nominal - Total - Empresas estatais"
+ },
+ "resultado_nominal_estatais_12m_pib": {
+  "sgs": 5723,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado nominal - Total - Empresas estatais"
+ },
+ "resultado_nominal_estatais_mensal": {
+  "sgs": 4579,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado nominal - Total - Empresas estatais"
+ },
+ "resultado_nominal_governo_central_12m": {
+  "sgs": 5002,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado nominal - Total - Governo Federal e Banco Central"
+ },
+ "resultado_nominal_governo_central_12m_pib": {
+  "sgs": 5717,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado nominal - Total - Governo Federal e Banco Central"
+ },
+ "resultado_nominal_governo_central_mensal": {
+  "sgs": 4573,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado nominal - Total - Governo Federal e Banco Central"
+ },
+ "resultado_nominal_mensal": {
+  "sgs": 4583,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado nominal - Total - Setor público consolidado"
+ },
+ "resultado_nominal_regionais_12m": {
+  "sgs": 5005,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado nominal - Total - Governos estaduais e municipais"
+ },
+ "resultado_nominal_regionais_12m_pib": {
+  "sgs": 5720,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado nominal - Total - Governos estaduais e municipais"
+ },
+ "resultado_nominal_regionais_mensal": {
+  "sgs": 4576,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado nominal - Total - Governos estaduais e municipais"
+ },
+ "resultado_primario_12m": {
+  "sgs": 5078,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado primário - Total - Setor público consolidado"
+ },
+ "resultado_primario_12m_pib": {
+  "sgs": 5793,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado primário - Total - Setor público consolidado"
+ },
+ "resultado_primario_ano": {
+  "sgs": 4792,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado no ano - Resultado primário - Total - Setor público consolidado"
+ },
+ "resultado_primario_estatais_12m": {
+  "sgs": 5074,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado primário - Total - Empresas estatais"
+ },
+ "resultado_primario_estatais_12m_pib": {
+  "sgs": 5789,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado primário - Total - Empresas estatais"
+ },
+ "resultado_primario_estatais_mensal": {
+  "sgs": 4645,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado primário - Total - Empresas estatais"
+ },
+ "resultado_primario_governo_central_12m": {
+  "sgs": 5068,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado primário - Total - Governo Federal e Banco Central"
+ },
+ "resultado_primario_governo_central_12m_pib": {
+  "sgs": 5783,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado primário - Total - Governo Federal e Banco Central"
+ },
+ "resultado_primario_governo_central_mensal": {
+  "sgs": 4639,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado primário - Total - Governo Federal e Banco Central"
+ },
+ "resultado_primario_mensal": {
+  "sgs": 4649,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado primário - Total - Setor público consolidado"
+ },
+ "resultado_primario_regionais_12m": {
+  "sgs": 5071,
+  "nome": "NFSP sem desvalorização cambial - Fluxo acumulado em 12 meses - Resultado primário - Total - Governos estaduais e municipais"
+ },
+ "resultado_primario_regionais_12m_pib": {
+  "sgs": 5786,
+  "nome": "NFSP sem desvalorização cambial (% PIB) - Fluxo acumulado em 12 meses - Resultado primário - Total - Governos estaduais e municipais"
+ },
+ "resultado_primario_regionais_mensal": {
+  "sgs": 4642,
+  "nome": "NFSP sem desvalorização cambial - Fluxo mensal corrente - Resultado primário - Total - Governos estaduais e municipais"
+ },
+ "selic_mes": {
+  "sgs": 4390,
+  "nome": "Taxa de juros - Selic acumulada no mês"
+ },
+ "selic_mes_anualizada": {
+  "sgs": 4189,
+  "nome": "Taxa de juros - Selic acumulada no mês anualizada base 252"
+ },
+ "selic_meta": {
+  "sgs": 432,
+  "nome": "Taxa de juros - Meta Selic definida pelo Copom"
+ },
+ "selic_over": {
+  "sgs": 1178,
+  "nome": "Taxa de juros - Selic anualizada base 252"
+ },
+ "selic_over_diaria": {
+  "sgs": 11,
+  "nome": "Taxa de juros - Selic"
+ },
+ "servicos_bp": {
+  "sgs": 22719,
+  "nome": "Serviços - mensal - líquido"
+ },
+ "taxa_desocupacao_bcb": {
+  "sgs": 24369,
+  "nome": "Taxa de desocupação - PNADC"
+ },
+ "taxa_extramercado": {
+  "sgs": 27804,
+  "nome": "Taxa Extramercado"
+ },
+ "tbf": {
+  "sgs": 253,
+  "nome": "Taxa básica financeira (TBF)"
+ },
+ "tbf_anualizada_mes": {
+  "sgs": 7814,
+  "nome": "Taxa básica financeira (TBF) - Primeiro dia do mês anualizada na base 252"
+ },
+ "titulos_publicos_federais_base_ampliada": {
+  "sgs": 7535,
+  "nome": "Base monetária ampliada - Títulos públicos federais-total (saldo em final de período)"
+ },
+ "titulos_tesouro_carteira_bcb": {
+  "sgs": 4152,
+  "nome": "Dívida mobiliária (Saldos) - Títulos do Tesouro Nacional-posição em carteira - Carteira do Banco Central"
+ },
+ "tjlp": {
+  "sgs": 256,
+  "nome": "Taxa de juros de longo prazo - TJLP"
+ },
+ "tjlp_mensal": {
+  "sgs": 7815,
+  "nome": "Taxas de juros - TJLP mensal"
+ },
+ "tr": {
+  "sgs": 226,
+  "nome": "Taxa referencial (TR)"
+ },
+ "tr_anualizada": {
+  "sgs": 7812,
+  "nome": "Taxa referencial (TR) - Primeiro dia do mês anualizada na base 252"
+ },
+ "tr_mensal": {
+  "sgs": 7811,
+  "nome": "Taxa referencial (TR) - Primeiro dia do mês"
+ },
+ "transacoes_correntes": {
+  "sgs": 22701,
+  "nome": "Transações correntes - mensal - saldo"
+ },
+ "transacoes_correntes_12m": {
+  "sgs": 24419,
+  "nome": "Transações Correntes acumulado em 12 meses - mensal"
+ },
+ "transacoes_correntes_12m_pib": {
+  "sgs": 23079,
+  "nome": "Transações Correntes acumulado em 12 meses em relação ao PIB - mensal"
+ },
+ "vendas_varejo_bcb": {
+  "sgs": 1455,
+  "nome": "Índice volume de vendas no varejo - Total - Brasil"
+ },
+ "viagens_internacionais_bp": {
+  "sgs": 22740,
+  "nome": "Viagens - mensal - líquido"
+ }
+}

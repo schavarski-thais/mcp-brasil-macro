@@ -523,17 +523,21 @@ def test_catalogo_inclui_safra_por_produto_e_populacao():
 
 
 @pytest.mark.rede
-def test_rede_transferegov_e_cvm_e_bndes(rodar):
-    async def f():
-        planos, _ = await transferegov.planos(2025)
-        registros, _, _ = await cvm.cadastro()
-        total, conjuntos, _ = await ckan.buscar("bndes", "desembolsos", 3)
-        return planos, registros, total
-
-    planos, registros, total = rodar(f())
+def test_rede_transferegov(rodar):
+    planos, _ = rodar(transferegov.planos(2025))
     assert len(planos) > 5000
+
+
+@pytest.mark.rede
+def test_rede_cvm_cadastro(rodar):
+    registros, _, _ = rodar(cvm.cadastro())
     assert any(r["situacao"] == "Em Funcionamento Normal" for r in registros)
     assert any(r["subclasses"] for r in registros)
+
+
+@pytest.mark.rede
+def test_rede_bndes(rodar):
+    total, _, _ = rodar(ckan.buscar("bndes", "desembolsos", 3))
     assert total > 0
 
 

@@ -177,6 +177,29 @@ def test_pedir_indicador_privado_explica_como_habilitar(monkeypatch, indicadores
         catalogo.obter_indicador(privado.id)
 
 
+def _validador():
+    spec = importlib.util.spec_from_file_location("validar_catalogo", RAIZ / "scripts" / "validar_catalogo.py")
+    modulo = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = modulo  # o @dataclass do script consulta sys.modules
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+def test_todo_codigo_sgs_tem_nome_oficial_registrado(sgs):
+    """Indicador novo ou código trocado pede `validar_catalogo.py --gravar-nomes` e revisão do diff."""
+    nomes = _validador().ler_nomes()
+    assert {i.id: int(i.parametros) for i in sgs} == {id_: r["sgs"] for id_, r in nomes.items()}
+
+
+def test_divergencia_de_nome_oficial():
+    divergencia = _validador().divergencia_de_nome
+    registro = {"sgs": 4503, "nome": "Dívida - Total - Governo Federal e Banco Central"}
+    assert divergencia(registro, 4503, "Dívida - Total -  Governo Federal e Banco Central") == ""
+    assert "mudou" in divergencia(registro, 4503, "Dívida - Total - Banco Central")
+    assert "sem registro" in divergencia(registro, 4505, "Dívida - Total - Banco Central")
+    assert "sem registro" in divergencia(None, 4503, "Dívida - Total - Governo Federal e Banco Central")
+
+
 # ------------------------------------------------------------- validação ao vivo
 
 
@@ -184,11 +207,7 @@ def test_pedir_indicador_privado_explica_como_habilitar(monkeypatch, indicadores
 @pytest.mark.parametrize("tema", ["fiscal", "setor_externo", "credito", "politica_monetaria"])
 def test_series_sgs_do_tema_existem_atualizadas_e_com_unidade_coerente(tema):
     """Consulta o SGS: nome, unidade e periodicidade oficiais, defasagem e última observação."""
-    spec = importlib.util.spec_from_file_location("validar_catalogo", RAIZ / "scripts" / "validar_catalogo.py")
-    modulo = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = modulo  # o @dataclass do script consulta sys.modules
-    spec.loader.exec_module(modulo)
-    resultados = asyncio.run(modulo.validar_todos(tema, 5))
+    resultados = asyncio.run(_validador().validar_todos(tema, 5))
     assert resultados
     com_problema = {r.id: r.problemas for r in resultados if r.problemas}
     assert not com_problema, com_problema

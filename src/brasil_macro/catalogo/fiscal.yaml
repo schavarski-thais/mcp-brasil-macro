@@ -57,7 +57,8 @@ indicadores:
     unidade: "% do PIB"
     periodicidade: mensal
     sgs: 4503
-    aliases: [divida liquida governo federal]
+    aliases: [divida liquida governo federal, divida liquida federal pib, dlgf pib]
+    notas: Governo Federal (inclui o INSS) e Banco Central; não inclui estados, municípios nem estatais, que entram na DLSP.
 
   # --- resultado primário: setor público consolidado
   - id: resultado_primario_12m

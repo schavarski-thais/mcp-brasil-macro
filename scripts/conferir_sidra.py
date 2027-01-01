@@ -6,7 +6,9 @@ from datetime import date, timedelta
 from brasil_macro import catalogo
 from brasil_macro.modelos import rotulo_periodo
 
-LIMITE_DIAS = {"mensal": 150, "trimestral": 300, "anual": 800}
+# As Contas Nacionais Anuais saem cerca de dois anos depois: até a próxima divulgação, o último
+# ano publicado chega a ter quase quatro anos contados de 1º de janeiro.
+LIMITE_DIAS = {"mensal": 150, "trimestral": 300, "anual": 1460}
 
 
 async def main() -> int:
@@ -16,7 +18,8 @@ async def main() -> int:
         if ind.origem != "sidra":
             continue
         try:
-            serie = await catalogo.obter_dados(ind, hoje - timedelta(days=900), None)
+            janela = max(900, LIMITE_DIAS[ind.periodicidade] + 400)
+            serie = await catalogo.obter_dados(ind, hoje - timedelta(days=janela), None)
             validas = [(d, v) for d, v in serie.observacoes if v is not None]
             if not validas:
                 raise RuntimeError("sem observações")
